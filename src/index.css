@@ -1,0 +1,361 @@
+*{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.grey{
+    background-color: #ccc !important;
+}
+.changeBG{
+    background-color: #ccc  !important;
+}
+.ligthGrey{
+    background-color: rgb(237, 237, 237); 
+}
+.dispel{
+    display: flex !important;
+}
+.showGrid{
+    display: grid !important;
+}
+.cilinderListContent{
+    height: 78vh;
+    overflow: scroll;
+}
+#containerAllResults{
+    position: relative;
+}
+.cilndersController{
+  border-right: 1px solid #ccc;
+}
+
+#workshopCodePrint{
+    width: 100%;
+    display: flex;
+    height: 30px;
+    justify-content: center;
+    background: #3F51B5;
+    color: #ffffffd1;
+    align-items: center;
+}
+.containerAll{
+    display: grid;
+    grid-template-columns: 20% 1fr;
+    height: 93vh;
+}
+.showSearchResults{
+    display: none !important;
+}
+
+.selectSavedData{
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    border-right: 1px solid #ccc;
+    box-sizing: border-box;
+}
+.cilndersController button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: start;
+    padding: 9%;
+    font-size: 12px;
+    height: 50px;
+}
+
+.contentInput , #searchResults div , .contentInputWafer{
+    display: grid;
+    grid-template-columns: 11% 17% 1fr 19% 10% 4% 4% 8% 6%;
+    position: relative;
+    height: 29px;
+    text-transform: uppercase;
+    border-top: 1px solid #cccccc47;
+}
+.contentInputWafer{
+    grid-template-columns: 10% 30% 30% 1fr;
+}
+.contentInput strong  , .contentInputWafer strong{
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    font-weight: 400;
+    font-size: 13px;
+}
+.contentInput input  , #searchResults div input , .contentInputWafer input{
+    position: absolute;
+    width: 60%;
+    height: 100%;
+    left: 0;
+    top: -3px;
+    opacity: 0;
+    cursor: pointer;
+}
+.checkPut {
+    background-color: #dfdfdf;
+}
+#cilinderListContent{
+    height: 86vh;
+    overflow: scroll;
+    text-transform: uppercase;
+    padding: 0 1%;
+    box-sizing: border-box;
+}
+
+#cilinderListContent::-webkit-scrollbar , #searchResults::-webkit-scrollbar{
+    width: 4px;
+    height: 0;
+    background-color: transparent;
+}
+#cilinderListContent::-webkit-scrollbar-thumb,#searchResults::-webkit-scrollbar-thumb{
+    background-color: #333;
+}
+
+#searchResults{
+    position: absolute;
+    background: white;
+    z-index: 2;
+    width: 100%;
+    border: 1px solid #ccc;
+    overflow: scroll;
+    height: 100%;
+    padding: 0 1%;
+    box-sizing: border-box;
+}
+.errorPrinted{
+    background-color: red;
+    color: white;
+    padding: 0 5%;
+}
+.containerButtons{
+    position: relative;
+}
+
+#seeCilinders{
+    border-right: 0px;
+    background-color: rgb(255, 255, 255);
+}
+.buttonWaferContent{
+    display: none;
+}
+.searchCils input{
+    width: 100%;
+    height: 30px;
+    background: #3F51B5;
+    border: none;
+    color: rgba(255, 255, 255, 0.792);
+    box-sizing: border-box;
+    outline: none;
+}
+.searchCils input::placeholder {
+    background-color: #3F51B5;
+    color: rgba(255, 255, 255, 0.792);
+}
+#cilinderGuideContent{
+    display: grid;
+    grid-template-columns: 11% 17% 21% 18% 1fr;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    border-top: none;
+}
+#cilinderGuideContent , #waferGuideContent{
+    font-size: 13px;
+}
+.waferGuideContent{
+    display: none;
+    grid-template-columns: 10% 30% 30% 1fr;
+}
+
+.commitmentShetContent{
+    position: relative;
+}
+.commitmentSheetController{
+    display: none;
+    position: absolute;
+    height: 150px;
+    width: 100%;
+    background: white;
+    z-index: 2;
+    box-sizing: border-box;
+    padding: 0% 4%;
+}
+#selectorContent{
+    display: grid;
+    overflow: scroll;
+}
+
+#selectorContent::-webkit-scrollbar{
+    height: 0;
+    width: 2px;
+}
+#selectorContent::-webkit-scrollbar-thumb{
+    background-color: #333;
+}
+#selectorContent button , .commitmentSheetController button {
+    border-bottom: 1px solid #ccc;
+    border-left: 1px solid #ccc;
+    box-sizing: border-box;
+    padding: 2%;
+    font-size: 11px;
+}
+.createCommitmentSheetController{
+    position: fixed;
+    z-index: 3;
+    width: 50%;
+    height: 100px;
+    top: 40%;
+    left: 20%;
+    background: #333;
+    color: black;
+    padding: 5%;
+    display: none;
+    grid-template-rows: 1fr;
+}
+.buttonController{
+    display: flex;
+    justify-content: space-between;
+}
+.buttonController button{
+    cursor: pointer;
+}
+.settingsContent{
+    display: grid;
+    grid-template-columns: 1fr 40%;
+    align-items: self-start;
+}
+div#createCommitmentSheetController button , div#createCommitmentSheetController input {
+    border: none;
+}
+.billCilinderPendig{
+    height: 80%;
+    border: none;
+    background: #c54949;
+    color: #ffffffd6;
+    cursor: pointer;
+    border-radius: 11px;
+    margin: auto;
+    font-size: 12px;
+}
+.revealPDFfolder , .upPhone{
+    background-color: transparent;
+    background-image: url("./img/folder.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: none;
+    cursor: pointer;
+}
+.upPhone{
+    background-image: url("./img/upPhone.png");
+    width: 30px;
+    margin: auto;
+    height: 100%;
+}  
+.printSheets{
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+.printContainer{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: 3;
+    box-shadow: 0px 0px 5px #ccc;
+    padding: 0%;
+    left: 0;
+    top: 0;
+    grid-template-columns: 1fr 30%;
+    display: none;
+}
+.settingsOfPrint{
+    border-left: 1px solid #ccc;
+    display: grid;
+    grid-template-rows: 5% 13% 13% 13% 1fr;
+    align-items: end;
+    padding: 10%;
+}
+.optionContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.optionContent input {
+    width: 50%;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    padding: 2% 5%;
+}
+.optionContent strong {
+    font-size: 13px;
+}
+.buttonControllerPrint button {
+    border: none;
+    padding: 5%;
+    width: 90px;
+    height: 44px;
+    background-color: #0b57d0;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 20px;
+}
+#cancelPrint{
+    background-color: white;
+    color: #0b57d0;
+    border: 2px solid #0b57d0;
+}
+.buttonControllerPrint{
+    display: flex;
+    justify-content: space-between;
+}
+.showList{
+    display: grid;
+}
+
+.previouslySee{
+    width: 100%;
+    height: 100%;
+    overflow: scroll;
+}
+.imgElement{
+    width: 60%;
+    height: 70%;
+    margin: 3% auto;
+}
+.imgElement img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.loader{ 
+    position: absolute;
+    background-color: white;
+}
+.spiningloader{
+    animation: loader 1s infinite ease;
+}
+.loaderContent{
+    display: none;
+    z-index: 5;
+    left: 0;
+    width: 70%;
+    height: 100%;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    transition: all 300ms;
+}
+.loaderContent img{
+    width: 30%;
+}
+@keyframes loader {
+    0% {
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}

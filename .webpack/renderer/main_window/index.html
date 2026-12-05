@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hello World!</title>
+  <script defer src="/main_window/index.js"></script></head>
+  <body>
+    <div id="alertContent"></div>
+
+    <div class="containerAll">
+      <div></div>
+
+
+      <!-- cilinder list -->
+       <div class="listContainer">
+        
+        <!-- cilinder searcher -->
+          <div class="searchCils">
+            <input type="text" placeholder="BUSCAR . . ." id="startSearchCil">
+          </div>
+       </div>
+        
+      <!-- left buttons -->
+      <div class="cilndersController">
+        <button id="roadMap">Imprimir Hoja de ruta</button>
+        <button id="newCil">+ Nuevo cilindro</button>
+        <button id="cilinderList">Lista de cilindros</button>
+      </div>
+
+        <!-- contenedor general de resultados -->
+        <div id="containerAllResults">
+          <!-- cilinder guide  -->
+            <div id="cilinderGuideContent">
+                <strong>Código</strong>
+                <strong>Numero de Serie</strong>
+                <strong>Codigo de Interno</strong>
+                <strong>IMG cilindros</strong>
+                <strong>IMG válvula</strong>
+            </div>
+            
+            <!-- resultados de busqueda -->
+            <div id="searchResults" class="showSearchResults"></div>
+
+            <!-- listado de cilindros/obleas -->
+            <div id="cilinderListContent"></div>
+        </div>
+    </div>
+
+  </body>
+</html>

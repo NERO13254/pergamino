@@ -1,0 +1,275 @@
+*{
+    text-transform:uppercase;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body{
+    border: 1px solid #ccc;
+    height: 98vh;
+}
+.headerContent{
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    margin: auto;
+}
+h2{
+    font-size: 17px;
+}
+.containerAll{
+    display: grid;
+    grid-template-rows: 10% 18% 13% 13% 26% 27% 18% /*//12% 22% 13% 13% 31% 27% 18%; */
+}
+.cilinderData{
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 15px 0%;
+}
+.left{
+    text-align: end;
+}
+.left .info{
+    display: flex;
+}
+.info p {
+    font-size: 13px;
+}
+.info strong{
+    display: block;
+    font-size: 16px;
+}
+#insideId{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+.threadSatus{
+    width: 90%;
+    margin: auto;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 20% 20%;
+    font-size: 12px;
+}
+.ovalatizacion{
+    width: 90%;
+    margin: auto;
+    font-size: 13px;
+}
+.title{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 71%;
+}
+.titleOptionContainer{
+    display: grid;
+    grid-template-columns: 1fr 16% 16%;
+    align-items: center;
+    justify-content: center;
+}
+.titleOptionContainer .typeCilinder{
+    display: flex;
+    font-size: 13px;
+    font-weight: bold;
+    align-items: center;
+    flex-direction: column;
+}
+.titleOptionContainer .typeCilinder input{
+    width: 30px;
+    height: 30px;
+}
+.title h2{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0;
+}
+.medition{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    text-align: center;
+    height: 51px;
+    border-top: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+.medition strong {
+    border-left: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+.temp {
+    width: 90%;
+    margin: auto;
+    font-size: 13px;
+}
+.expansin{
+    width: 90%;
+    margin: auto;
+    display: grid;
+    font-size: 13px;
+    height: 83%;
+}
+.infoContent{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.contA , .cont{
+    display: grid;
+    grid-template-columns: 1fr 10% 10% 10% 10% 10% 10%;
+    text-align: end;
+    border-bottom: 1px solid #ccc;
+    border-left: 1px solid #ccc;
+    height: 40px;
+    text-align: center;
+}
+
+.containerOptions{
+    width: 90%;
+    margin: auto;
+    border-top: 1px solid #ccc;
+  
+}
+.cont{
+    grid-template-columns: 4fr 1fr 1fr 1fr 1fr 1fr 1fr;
+}
+.contA strong, .cont strong{
+    border-right: 1px solid #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contA strong, .cont strong {
+    font-size: 12px !important;
+}
+.contA p , .cont p {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #ccc;
+}
+.zero{
+    font-size: 13px;
+    border-bottom: 1px solid #ccc;
+}
+.zero strong{
+    width: 100%;
+    margin: auto;
+    display: flex;
+    height: 40px;
+    align-items: center;
+}
+.obs{
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+}
+.imgContent{
+    width: 150px;
+    height: 150px;
+}
+.imgContent img {
+    width: 100%;
+    height: 100%;
+}
+.textContent{
+    display: flex;
+}
+.cilinderType2 {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    font-size: 13px;
+    grid-template-columns: 1fr 1fr;
+}
+.optionContent {
+    display: grid;
+    grid-template-columns: 90% 17% 17%;
+    width: 80%;
+    padding-bottom: 1%;
+}
+.guideContent{
+    display: grid;
+    grid-template-columns: 67% 17% 17%;
+    font-size: 8px;
+    margin: 2%;
+}
+.optionContent label {
+    font-weight: 500;
+    font-size: 11px;
+}
+#obsContent{
+    font-size: 15px;
+    font-weight: 600;
+    width: 60%;
+}
+#waterTemp{
+    font-size: 16px;
+    margin-left: 1%;
+}
+
+.resultsOfHidraulicTest{
+    width: 90%;
+    margin: auto;
+    display: grid;
+    font-size: 10px;
+}
+.guideHidraulicTest{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    border: 1px solid #ccc;
+    border-left: none;
+}
+.resultsHidraulicTest{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-left: none;
+}
+.guideHidraulicTest strong , .resultsHidraulicTest strong , .eficentReel {
+    border-left: 1px solid #ccc;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+}
+.eficentReel strong {
+    border: none;
+}
+.eficentReel{
+    justify-content: space-around;
+}
+#titleHidraulicTest{
+    font-size: 13px;
+}
+#valuesOfCilinder{
+    width: 90%;
+    margin: auto;
+}
+.valveContent{
+    border-left: 1px solid #ccc;
+    padding-left: 4%;
+}
+.eficentReel input {
+    width: 50%;
+    border: none;
+    text-align: center;
+    font-weight: bold;
+}
+.valveData{
+    display: grid;
+    grid-template-columns: 80% 1fr;
+    width: 92%;
+    margin: auto;
+    font-size: 9px;
+}
