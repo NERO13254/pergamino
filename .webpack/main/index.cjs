@@ -6961,7 +6961,7 @@ const createWindow = () => {
   mainWindow.loadURL('http://localhost:3000/main_window/index.html');
 
   // Open the DevTools.
-  mainWindow.webContents.openDevTools();
+  //mainWindow.webContents.openDevTools();
   return mainWindow;
 };
 
@@ -7102,7 +7102,7 @@ function openNewCilinderWindow() {
 
   win.setMenu(null);
   win.loadURL('http://localhost:3000/new_cilinder/index.html');
-  win.webContents.openDevTools();
+  //win.webContents.openDevTools();
   return win;
 }
 
@@ -7119,7 +7119,7 @@ function openTypeCilindersWindow() {
 
   win.setMenu(null);
   win.loadURL('http://localhost:3000/type_cilinders/index.html');
-  win.webContents.openDevTools();
+  //win.webContents.openDevTools();
   return win;
 }
 
@@ -7136,7 +7136,7 @@ function openPrintRoadMapWindow() {
 
   win.setMenu(null);
   win.loadURL('http://localhost:3000/print_road_map/index.html');
-  win.webContents.openDevTools();
+  //win.webContents.openDevTools();
   return win;
 }
 

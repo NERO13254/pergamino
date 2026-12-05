@@ -31,7 +31,7 @@ const createWindow = () => {
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
 
   // Open the DevTools.
-  mainWindow.webContents.openDevTools();
+  //mainWindow.webContents.openDevTools();
   return mainWindow;
 };
 
@@ -172,7 +172,7 @@ function openNewCilinderWindow() {
 
   win.setMenu(null);
   win.loadURL(NEW_CILINDER_WEBPACK_ENTRY);
-  win.webContents.openDevTools();
+  //win.webContents.openDevTools();
   return win;
 }
 
@@ -189,7 +189,7 @@ function openTypeCilindersWindow() {
 
   win.setMenu(null);
   win.loadURL(TYPE_CILINDERS_WEBPACK_ENTRY);
-  win.webContents.openDevTools();
+  //win.webContents.openDevTools();
   return win;
 }
 
@@ -206,6 +206,6 @@ function openPrintRoadMapWindow() {
 
   win.setMenu(null);
   win.loadURL(PRINT_ROAD_MAP_WEBPACK_ENTRY);
-  win.webContents.openDevTools();
+  //win.webContents.openDevTools();
   return win;
 }

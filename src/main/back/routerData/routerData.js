@@ -5,7 +5,6 @@ const fs = require("fs");
 const { updatePendingCilinder } = require("./updatePendingCilinder");
 const multer = require("multer");
 const { answers } = require("../../mainDb");
-//const { postgresQuery } = require("../../db/posgreSQL/db");
 
 async function routerData() {
 

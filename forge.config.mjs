@@ -6,6 +6,7 @@ import { AutoUnpackNativesPlugin } from '@electron-forge/plugin-auto-unpack-nati
 import { WebpackPlugin } from '@electron-forge/plugin-webpack';
 import { FusesPlugin } from '@electron-forge/plugin-fuses';
 import { FuseV1Options, FuseVersion } from '@electron/fuses';
+import { PublisherGitHub } from '@electron-forge/publisher-github';
 
 const config = {
   packagerConfig: {
@@ -17,6 +18,16 @@ const config = {
     new MakerZIP({}, ['darwin']),
     new MakerRpm({}),
     new MakerDeb({}),
+  ],
+  publishers: [
+    new PublisherGitHub({
+      repository: {
+        owner: 'NERO13254',
+        name: 'pergamino',
+      },
+      prerelease: false,
+      draft: true, // Ponlo en false si quieres que se publique directo sin ser borrador
+    }),
   ],
   plugins: [
     new AutoUnpackNativesPlugin({}),
