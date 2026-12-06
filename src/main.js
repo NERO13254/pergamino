@@ -3,11 +3,13 @@ import started from 'electron-squirrel-startup';
 import { answers, mainDb } from './main/mainDb';
 import { readCilindersFromDb } from './main/back/readCilindersFromDb';
 import { scrappCilinder } from './main/back/puppetter/scrappCilinder';
+import { updateElectronApp } from 'update-electron-app';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
   app.quit();
 }
+updateElectronApp();
 
 ipcMain.handle('cilinders:read', () => readCilindersFromDb());
 
