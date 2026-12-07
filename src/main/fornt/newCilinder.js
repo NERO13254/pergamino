@@ -75,6 +75,6 @@ window.onload = async()=>{
 
         window.pergamino.refreshCilinderList();
         localStorage.removeItem("idCilinderSaved");
-        //window.close();
+        window.close();
     });
 }

@@ -36,6 +36,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   // Al presionar nuevo cilindro
   document.getElementById("newCil").addEventListener("click" , ()=>{
+    localStorage.removeItem("idCilinderSaved");
     api.newCilinder();
   });
 
