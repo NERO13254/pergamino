@@ -1,5 +1,3 @@
-const puppeteer = require('puppeteer');
-
 const { page1 , page2} = require('./browserController');
 
 

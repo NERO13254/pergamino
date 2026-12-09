@@ -1,4 +1,3 @@
-const puppeteer = require("puppeteer");
 const { browserNavigator } = require("./browserNavigator");
 const { ipcRenderer } = require("electron");
 const { selectOperation } = require("./selectOperation");

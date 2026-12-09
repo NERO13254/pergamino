@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hoja de ruta</title>
+  <script defer src="/print_road_map/index.js"></script></head>
+  <body>
+      <style media="print">
+          #printRoadMap  {
+              display: none;
+          }
+      </style>
+      <button id="printRoadMap">IMPRIMIR</button>
+
+      <div class="containerAll">
+          <div class="headerContent">
+              <div class="title">
+                  <div class="titleOptionContainer">
+                      <h2>HOJA DE RUTA CILINDRO</h2>
+
+                      <div class="typeCilinder">
+                          <label for="type1">Tipo 1</label>
+                          <input type="checkbox" name="type1" id="type1">
+                      </div>
+                      <div class="typeCilinder">
+                          <label for="type2">Tipo 2</label>
+                          <input type="checkbox" name="type2" id="type2">
+                      </div>
+
+                  </div>
+                  
+                  <h2>GNC ANDRES</h2>
+              </div>
+              <div class="left">
+                  <strong id="chekeddate"></strong>
+
+                  <div class="info">
+                      <p>COD INT:</span> </p>
+                      <strong> <span id="insideid"></strong>
+                  </div>
+              </div>
+          </div>
+
+          <div class="cilinderData">
+              <div class="info">
+                  <p>COD HOM:  </p>
+                  <strong><span id="omologation"></strong></p>
+                  
+              </div>
+              <div class="info">
+                  <p>MARCA:  </p>
+                  <strong><span id="brand"></span></strong>
+              </div>
+              <div class="info">
+                  <p>SERIE:  </p>
+                  <strong><span id="serialnumber"></span></strong>
+              </div>
+              <div class="info">
+                  <p>VOL:  </p>
+                  <strong><span id="volmedido"></span></strong>
+              </div>
+              <div class="info">
+                  <p>TARA:  </p>
+                  <strong><span id="taramedido"></span></strong>
+              </div>
+              <div class="info">
+                  <p>F. FAB:</p>
+                  <strong><span id="datefab"></span></strong>
+              </div>
+              <div class="info">
+                  <p>ULT. CRPC: </p>
+                  <strong><span id="lastcrpc"></span></strong>
+              </div>
+              <div class="info">
+                  <p>NORMAS:</p>
+                  <strong> <span id="rulefab"></span></strong>
+              </div>
+              <div class="info">
+                  <p>PRES PH: </p>
+                  <strong><span id="pressPh">300</span></strong>
+              </div>
+              <div class="info">
+                  <p>PRLDT:</p>
+                  <strong><span id="prldt">200</span> </strong>
+              </div>
+              <div class="info">
+                  <strong><span id="widthCil"></span> </strong>
+              </div>
+          </div>
+
+          <div class="ovalatizacion">
+              <strong >MEDICION DE OVALIZACION</strong>
+
+              <div class="medition">
+                  <strong id="diam1">1</strong>
+                  <strong id="diam2">1</strong>
+                  <strong id="diam3">1</strong>
+                  <strong id="diam4">1</strong>
+                  <strong id="diam5">1</strong>
+                  <strong id="diam6">1</strong>
+              </div>
+          </div>
+
+          <div class="resultsOfHidraulicTest">
+              <strong id="titleHidraulicTest">Prueba Hidraulica (Cilindro Tipo 1)</strong>
+              <div class="guideHidraulicTest">
+                  <strong>Expansion Total</strong>
+                  <strong>Expansion Permanente</strong>
+                  <strong>Control de rosca , Hilos Eficientes</strong>
+                  <strong>Temperatura en el momento del ensayo</strong>
+                  <strong>Resultado de La Prueba Hidraulica</strong>
+              </div>
+
+              <div class="resultsHidraulicTest">
+                  <strong id="expansiontotal" ></strong>
+                  <strong id="expansionpermanente"></strong>
+
+                  <div class="eficentReel">
+                      <input type="text" value="100%" id="thread1"><br>
+                      <input type="checkbox" checked>
+                      <input type="text" value="80%" id="thread2"><br>
+                      <input type="checkbox">
+                  </div>
+
+                  <strong> <span id="watertemperature"></span>° </strong>
+                  <strong id="status"></strong>
+              </div>
+          </div>
+
+
+          <div class="zero">
+              <strong id="valuesOfCilinder">Medicion de espesor de pared (Cilindro Tipo 1)</strong>
+              
+              <div class="containerOptions">
+                  <div class="cont">
+                      <strong>ESPESOR LONGITUDINAL</strong>
+                      <strong id="diametro1"></strong>
+                      <strong id="diametro2"></strong>
+                      <strong id="diametro3"></strong>
+                      <strong id="diametro4"></strong>
+                      <strong id="diametro5"></strong>
+                      <strong id="diametro6"></strong>
+                  </div>
+                  <div class="cont">
+                      <strong>OJIVA</strong>
+                      <strong id="ojiva1"></strong>
+                      <strong id="ojiva2"></strong>
+                      <strong id="ojiva3"></strong>
+                      <strong id="ojiva4"></strong>
+                      <strong id="ojiva5"></strong>
+                      <strong id="ojiva6"></strong>
+                  </div>
+                  <div class="cont">
+                      <strong>FONDO</strong>
+                      <strong id="fondo1"></strong>
+                      <strong id="fondo2"></strong>
+                      <strong id="fondo3"></strong>
+                      <strong id="fondo4"></strong>
+                      <strong id="fondo5"></strong>
+                      <strong id="fondo6"></strong>
+                  </div>
+              </div>
+          </div>
+
+          <div class="cilinderType2">
+              <!-- cilinder test data  -->
+              <div class="cilinderTests">
+                  <strong>Especifico cilindro <span>Tipo 2</span> con revestimiento de fibra </strong>
+                  <div class="guideContent">
+                      <strong>Prueba</strong>
+                      <strong>Aprobado</strong>
+                      <strong>Desaprobado</strong>
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Intergridad de la fibra</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Continuidad de la fibra</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Fuga de gas, Abultamiento , Cortes</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Fisuracion,Corrosion,Abolladuras</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Impacto sobre el material compuesto</label>
+                      <input type="checkbox" name="" id="">
+                      <input type="checkbox" name="" id="">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Ataque Quimico</label>
+                      <input type="checkbox" name="" id="">
+                      <input type="checkbox" name="" id="">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Exposición Ambiental U.V</label>
+                      <input type="checkbox" name="" id="">
+                      <input type="checkbox" name="" id="">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Despegues y perforaciones</label>
+                      <input type="checkbox" name="" id="">
+                      <input type="checkbox" name="" id="">
+                  </div>
+              </div>
+
+
+              <!-- valve cilinder data -->
+              <div class="valveContent">
+                  <strong>Valvula de Cilindro</strong>
+                  
+                  <div class="guideContent">
+                      <strong>Prueba</strong>
+                      <strong>Aprobado</strong>
+                      <strong>Desaprobado</strong>
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Exceso de flujo</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+                  <div class="optionContent">
+                      <label for="">Tapon anti estallido</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Dispositivo de exceso de presión</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Cierre manual</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+                  <div class="optionContent">
+                      <label for="">Roscas</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+
+                  <div class="optionContent">
+                      <label for="">Dispositivo electrovalvula</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+                  <div class="optionContent">
+                      <label>Estado de rosca 3/4</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+                  <div class="optionContent">
+                      <label>Estado de rosca 12 x 1</label>
+                      <input type="checkbox">
+                      <input type="checkbox">
+                  </div>
+              </div>
+              
+              <strong>Resultado Final : <span id="finalResultType2"></span> </strong>
+
+              <div class="valveData">
+                  <label for="result_valve">Estado de la valvula :</label>
+                  <strong id="result_valve"></strong>
+
+                  <label for="omologation_valve">Código de homologación de la valvula</label>
+                  <strong id="omologation_valve"></strong>
+
+                  <label for="serialnumber_valve">Numero de serie de la valvula</label>
+                  <strong id="serialnumber_valve" ></strong>
+
+                  <label for="repair">Reparada:</label>
+                  <strong id="repair"></strong>
+
+              </div>
+
+
+          </div>
+          
+          <div class="obs">
+              <div class="textContent">
+                  <strong>OBSERVACIONES : </strong>
+                  <input type="text" name="observaciones" id="observaciones">
+              </div>
+          </div>
+
+      
+
+
+      </div>
+  </body>
+</html>
