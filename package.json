@@ -1,7 +1,7 @@
 {
   "name": "pergamino",
   "productName": "pergamino",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "My Electron application description",
   "keywords": [],
@@ -49,7 +49,7 @@
     "multer": "^2.5.0",
     "pg": "^8.23.1",
     "puppeteer-core": "^26.1.0",
-    "sqlite3": "^6.0.1",
+    "sqlite3": "^5.1.7",
     "update-electron-app": "^3.3.0"
   }
 }

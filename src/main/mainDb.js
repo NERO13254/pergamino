@@ -338,7 +338,10 @@ const answers  = {
         }
 
     },
-    updateValve : ({strJoin , idCilinder})=>{
+    updateValve : (args)=>{
+        console.log(args.strJoin);
+        const {strJoin , idCilinder} = args;
+
         return runAnswer(`UPDATE valvesSaved SET ${strJoin.join(",")} WHERE id_cilindersaved=${idCilinder} `);
     },
     updateCilinder : ({data , idCilinder})=>{
