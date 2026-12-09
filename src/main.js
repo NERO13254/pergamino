@@ -172,9 +172,9 @@ function openNewCilinderWindow() {
     },
   });
 
-  win.setMenu(null);
+  //win.setMenu(null);
   win.loadURL(NEW_CILINDER_WEBPACK_ENTRY);
-  win.webContents.openDevTools();
+  //win.webContents.openDevTools();
   return win;
 }
 
