@@ -108,19 +108,19 @@ async function routerData() {
 
         await answers.updatePendingCilinderPhoto( values , id );
         
-        const folderContent = fs.readdirSync("C:/noro/uploads/", {encoding:"utf-8" , recursive:true});
+        const folderContent = fs.readdirSync("C:/pergamino/uploads/", {encoding:"utf-8" , recursive:true});
         
         folderContent.forEach(imgName =>{
-            const folder = "\\\\sandra\\Compartida\\db\\pdfCilindros\\"+folderDate+"/"+`${obj.code}-${obj.omologation}`;
+            const folder = "C:\\pergamino\\pdfCilindros\\"+folderDate+"/"+`${obj.code}-${obj.omologation}`;
             const route = folder+"/"+imgName;
 
 
 
             if(!fs.existsSync(folder)){ fs.mkdirSync(folder , {recursive:true}) }
 
-            fs.copyFileSync(`C:/noro/uploads/${imgName}` , route);
+            fs.copyFileSync(`C:/pergamino/uploads/${imgName}` , route);
 
-            fs.rmSync(`C:/noro/uploads/${imgName}`);
+            fs.rmSync(`C:/pergamino/uploads/${imgName}`);
         });
 
         console.log("imagenes copiadas a sus directorios correspondientes");
