@@ -4,6 +4,7 @@ import { answers, mainDb } from './main/mainDb';
 import { readCilindersFromDb } from './main/back/readCilindersFromDb';
 import { scrappCilinder } from './main/back/puppetter/scrappCilinder';
 import { updateElectronApp } from 'update-electron-app';
+import { routerData } from './main/back/routerData/routerData';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -45,10 +46,15 @@ let mainWindow = null;
 app.whenReady().then(async () => {
   // crea la tabla en caso de no existir
   await mainDb();
+  mainWindow = createWindow();
 
   // inicia el servidor
+  const api = await routerData();
+  api.listen(3000, '0.0.0.0', () => {
+    console.log('API disponible en http://localhost:3000');
+  });
 
-  mainWindow = createWindow();
+  
 
   // On OS X it's common to re-create a window in the app when the
   // dock icon is clicked and there are no other windows open.
