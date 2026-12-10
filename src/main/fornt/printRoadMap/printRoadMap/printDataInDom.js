@@ -1,5 +1,7 @@
 async function printDataInDom(row) {
     
+    if(!row) return;
+
     Object.keys(row).forEach(key =>{
         let element = document.getElementById(key);
 

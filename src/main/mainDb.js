@@ -222,9 +222,10 @@ const answers  = {
         return await allAnsWer(`SELECT * FROM typecilinders WHERE code ='${args}'`)
     },
     readCilinderData : async(args)=>{
+
         return await allAnsWer(`
-        SELECT cs.* 
-        (vs.omologation ) AS omologation_valve,
+        SELECT cs.*, 
+        (vs.omologation) AS omologation_valve,
         (vs.serialnumber) AS serialnumber_valve,
         vs.repair,
         (vs.result) AS result_valve
@@ -233,6 +234,7 @@ const answers  = {
         LEFT JOIN valvesSaved vs ON vs.id_cilindersaved=cs.id
         WHERE cs.id = '${args}'
         `)
+        
     },
     readValve : async(args)=>{
         try {

@@ -216,6 +216,6 @@ function openPrintRoadMapWindow() {
 
   win.setMenu(null);
   win.loadURL(PRINT_ROAD_MAP_WEBPACK_ENTRY);
-  //win.webContents.openDevTools();
+ // win.webContents.openDevTools();
   return win;
 }
