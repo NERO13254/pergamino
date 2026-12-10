@@ -5,8 +5,9 @@ async function printDataInDom(row) {
 
         if (!element){return;}
 
-        if(key == 'status'){ 
-            element.textContent = row[key] == 0 ? "Aprobado" : "Desaprobado";
+        if(key == 'result_valve'){ 
+
+            element.textContent = row[key] == 1 ? "Aprobado" : "Desaprobado";
             return;
         }
 

@@ -223,12 +223,11 @@ const answers  = {
     },
     readCilinderData : async(args)=>{
         return await allAnsWer(`
-        SELECT cs.* ,
-        (vs.obs) AS result_valve,
+        SELECT cs.* 
         (vs.omologation ) AS omologation_valve,
         (vs.serialnumber) AS serialnumber_valve,
-        vs.repair
-
+        vs.repair,
+        (vs.result) AS result_valve
 
         FROM cilindersaved cs
         LEFT JOIN valvesSaved vs ON vs.id_cilindersaved=cs.id
