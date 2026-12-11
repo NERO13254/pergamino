@@ -63,9 +63,11 @@ window.addEventListener('DOMContentLoaded', async () => {
         }
 
         if(e.target.className == "upPhone"){
+        
           const cil = filterCilinder(serialNumber , cilinders);
           const alreadyExist = await readCilinderMovil(cil);
 
+          console.log(cil);
 
           // si el cilindro ya existe entonces retorna un error
           if(!alreadyExist.status){

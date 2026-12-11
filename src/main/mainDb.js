@@ -317,7 +317,7 @@ const answers  = {
     readPendingCilinderPhoto : async()=>{
         try {
         const cilinders = await allAnsWer(`SELECT * FROM pendingCilindersPhoto WHERE 1 ORDER BY id DESC LIMIT 30`);
-        return {status : true , message : null , response : cilinders.rows}
+        return {status : true , message : null , response : cilinders}
         } catch (error) {
         return badResponse(error , "Debido a un error inesperado no se pudo acceder a los cilindros");
         }

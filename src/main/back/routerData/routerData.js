@@ -2,6 +2,7 @@
 const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
+const path = require("path");
 const { updatePendingCilinder } = require("./updatePendingCilinder");
 const multer = require("multer");
 const { answers } = require("../../mainDb");
@@ -75,55 +76,120 @@ async function routerData() {
         }
     });
 
+
+    const uploadsDirectory = "C:/pergamino/uploads";
+    const cylindersDirectory = "C:/pergamino/pdfCilindros";
+    fs.mkdirSync(uploadsDirectory, { recursive: true });
+
     const storage = multer.diskStorage({
-        destination : (req , file , cb)=>{
-            cb(null , "C:/noro/uploads/")
+        destination: (_req, _file, cb) => {
+            cb(null, uploadsDirectory);
         },
-        filename : (req , file , cb)=>{
-            const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-            cb(null, file.fieldname + '-' + uniqueSuffix + ".jpg");
+        filename: (_req, file, cb) => {
+            const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1E9);
+            cb(null, file.fieldname + "-" + uniqueSuffix + path.extname(file.originalname));
         }
-    })
+    });
 
-    const upload = multer({ storage : storage });
+    const upload = multer({ storage });
     const cpUpload = upload.fields([
-        { name: 'imgCil', maxCount: 10 },
-        { name: 'imgValve', maxCount: 10 }
+        { name: "imgCil", maxCount: 10 },
+        { name: "imgValve", maxCount: 10 }
     ]);
-    app.post("/noroestecil/createImg", corroborateToken, cpUpload , async(req, res) => {
 
-        res.json({
-            ok: true,
-            file: req.file
+    const handleUploadError = (req, res, next) => {
+        cpUpload(req, res, (error) => {
+            if (!error) {
+                return next();
+            }
+
+            console.error(error);
+            const status = error instanceof multer.MulterError ? 400 : 500;
+            return res.status(status).json({
+                ok: false,
+                message: error.message
+            });
         });
+    };
 
-        const obj = JSON.parse(req.body.cilinderData);
-        const folderDate = obj.date;
+    app.post("/noroestecil/createImg", corroborateToken, handleUploadError, async (req, res) => {
+        let obj;
+        try {
+            obj = JSON.parse(req.body.cilinderData);
+        } catch {
+            return res.status(400).json({
+                ok: false,
+                message: "cilinderData debe contener un JSON válido"
+            });
+        }
 
-        const imagenesCilindro = req.files['imgCil'] || [];
-        const imagenesValvula = req.files['imgValve'] || [];
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+            return res.status(400).json({
+                ok: false,
+                message: "cilinderData debe ser un objeto JSON"
+            });
+        }
 
-        const values = [`imgValve='${imagenesValvula.length}'`, `imgCilinder='${imagenesCilindro.length}'` ];
-        const id = obj["id_cilindersaved"];
+        const dateParts = typeof obj.date === "string" ? obj.date.split("/") : [];
+        const validDate = dateParts.length === 3 &&
+            /^\d{4}$/.test(dateParts[0]) &&
+            /^\d{2}$/.test(dateParts[1]) &&
+            /^\d{2}$/.test(dateParts[2]);
+        const validFolderPart = (value) =>
+            typeof value === "string" && /^[A-Za-z0-9_-]+$/.test(value);
+        const id = String(obj.id_cilindersaved || "");
 
-        await answers.updatePendingCilinderPhoto( values , id );
-        
-        const folderContent = fs.readdirSync("C:/pergamino/uploads/", {encoding:"utf-8" , recursive:true});
-        
-        folderContent.forEach(imgName =>{
-            const folder = "C:\\pergamino\\pdfCilindros\\"+folderDate+"/"+`${obj.code}-${obj.omologation}`;
-            const route = folder+"/"+imgName;
+        if (!validDate || !validFolderPart(obj.code) ||
+            !validFolderPart(obj.omologation) || !/^\d+$/.test(id)) {
+            return res.status(400).json({
+                ok: false,
+                message: "cilinderData requiere date (YYYY/MM/DD), id_cilindersaved, code y omologation válidos"
+            });
+        }
 
+        const imagenesCilindro = req.files.imgCil || [];
+        const imagenesValvula = req.files.imgValve || [];
+        const imagenes = [...imagenesCilindro, ...imagenesValvula];
 
+        try {
+            const destination = path.join(
+                cylindersDirectory,
+                ...dateParts,
+                `${obj.code}-${obj.omologation}`
+            );
+            await fs.promises.mkdir(destination, { recursive: true });
 
-            if(!fs.existsSync(folder)){ fs.mkdirSync(folder , {recursive:true}) }
+            for (const image of imagenes) {
+                await fs.promises.copyFile(
+                    image.path,
+                    path.join(destination, path.basename(image.filename))
+                );
 
-            fs.copyFileSync(`C:/pergamino/uploads/${imgName}` , route);
+                await fs.promises.rm(image.path);
+            }
 
-            fs.rmSync(`C:/pergamino/uploads/${imgName}`);
-        });
+            const values = [
+                `imgValve='${imagenesValvula.length}'`,
+                `imgCilinder='${imagenesCilindro.length}'`
+            ];
+            const updateResult = await answers.updatePendingCilinderPhoto(values, id);
 
-        console.log("imagenes copiadas a sus directorios correspondientes");
+            if (updateResult && updateResult.status === false) {
+                throw new Error(updateResult.message);
+            }
+
+            return res.json({
+                ok: true,
+                uploaded: imagenes.length,
+                destination
+            });
+        } catch (error) {
+            console.error("Error al procesar las imágenes:", error);
+            return res.status(500).json({
+                ok: false,
+                message: error.message
+            });
+        }
     });
     return app;
 }

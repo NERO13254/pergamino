@@ -32,6 +32,7 @@ const config = {
   plugins: [
     new AutoUnpackNativesPlugin({}),
     new WebpackPlugin({
+      port: 3001,
       mainConfig: './webpack.main.config.mjs',
       devServer: {
         client: false,

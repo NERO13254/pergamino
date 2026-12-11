@@ -44,15 +44,21 @@ const createWindow = () => {
 
 let mainWindow = null;
 app.whenReady().then(async () => {
+
+
   // crea la tabla en caso de no existir
   await mainDb();
   mainWindow = createWindow();
 
   // inicia el servidor
-  const api = await routerData();
-  api.listen(3000, '0.0.0.0', () => {
-    console.log('API disponible en http://localhost:3000');
-  });
+  const appData = app.getPath('userData');
+  const expressServer = await routerData(appData);
+  const port = 3000;
+  const onServerListening = () => {
+    console.log(`server corriendo en puerto ${port}`);
+  };
+
+  expressServer.listen(port, onServerListening);
 
   
 
