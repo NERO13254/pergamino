@@ -131,24 +131,11 @@ async function routerData() {
         }
 
         const dateParts = typeof obj.date === "string" ? obj.date.split("/") : [];
-        const validDate = dateParts.length === 3 &&
-            /^\d{4}$/.test(dateParts[0]) &&
-            /^\d{2}$/.test(dateParts[1]) &&
-            /^\d{2}$/.test(dateParts[2]);
-        const validFolderPart = (value) =>
-            typeof value === "string" && /^[A-Za-z0-9_-]+$/.test(value);
-        const id = String(obj.id_cilindersaved || "");
 
-        if (!validDate || !validFolderPart(obj.code) ||
-            !validFolderPart(obj.omologation) || !/^\d+$/.test(id)) {
-            return res.status(400).json({
-                ok: false,
-                message: "cilinderData requiere date (YYYY/MM/DD), id_cilindersaved, code y omologation válidos"
-            });
-        }
 
-        const imagenesCilindro = req.files.imgCil || [];
-        const imagenesValvula = req.files.imgValve || [];
+        const imagenesCilindro = req.files?.imgCil || [];
+        const imagenesValvula = req.files?.imgValve || [];
+        
         const imagenes = [...imagenesCilindro, ...imagenesValvula];
 
         try {
