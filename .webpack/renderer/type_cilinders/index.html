@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tipos de cilindros</title>
+  <script defer src="/type_cilinders/index.js"></script></head>
+  <body>
+    <!-- contenedor de alerta exito -->
+    <div id="succesAlert"></div>
+    <!-- contendor de alerta -->
+    <div id="reportStatus"></div>
+    <div id="backElement"></div>
+
+
+    <form class="newCilinder specificDataCilinder" id="newCilinder">
+       
+
+          <div class="speciicInputContent">
+              <label for="code">codigo de homologado</label>
+              <input type="text" id="code" name="code" placeholder="KK74 . . .">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="brand">Marca</label>
+              <input type="text" id="brand" name="brand" placeholder="KIOSHI COMPRESION . . .">
+          </div>
+        
+          <div class="speciicInputContent">
+              <label for="matricula">matricula</label>
+              <input type="text" id="matricula" name="matricula" placeholder="">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="modelo">modelo</label>
+              <input type="text" id="modelo" name="modelo" placeholder="">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="capacity">capacidad</label>
+              <input type="text" id="capacity" name="capacity" placeholder="57 . . .">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="rules">reglamentación</label>
+              <input type="text" id="rules" name="rules" placeholder="BGV 196/92C . . .">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="thikness">Espesor</label>
+              <input type="text" id="thikness" name="thikness" placeholder="7 . . .">
+          </div>
+        
+          <div class="speciicInputContent">
+              <label for="coficent">Coeficiente</label>
+              <input type="text" id="coficent" name="coficent" placeholder="0.2 . . .">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="diametter">Diametro</label>
+              <input type="text" id="diametter" name="diametter" placeholder="327 . . .">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="maxexpansion">Expansion permanente</label>
+              <input type="text" id="maxexpansion" name="maxexpansion" placeholder="2 . . .">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="totalexpansion">Expansion total</label>
+              <input type="text" id="totalexpansion" name="totalexpansion" placeholder="280 . . .">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="material">material</label>
+              <input type="text" id="material" name="material" placeholder="NE . . .">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="dureza">dureza</label>
+              <input type="text" id="dureza" name="dureza" placeholder="">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="width">largo</label>
+              <input type="text" id="width" name="width" placeholder="">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="type">Tipo De cilindro (1,2,3,4)</label>
+              <input type="text" id="type" name="type" placeholder="1 . . .">
+          </div>
+          
+          <div class="speciicInputContent">
+              <label for="expiration">Vencimiento (en años)</label>
+              <input type="text" id="expiration" name="expiration" placeholder="">
+          </div>
+        
+  
+
+
+        <div class="buttonController">
+            <button id="cancelNewCilinder" type="button">Cancelar</button>
+            <button id="createNewCilinder" type="submit" >Guardar</button>
+        </div>
+        </div>
+    </form>
+
+    <div class="headerContent">
+        <input type="text" name="searchCilinder" id="searchCilinder" placeholder="Buscar por codigo. . .">
+        <button id="chargeNweClilinder">+ Nuevo </button>
+    </div>
+
+    <div class="resultsContainer">
+        <div class="references">
+            <strong>Codigo de Omologación</strong>
+            <strong>Marca</strong>
+            <strong>Matricula</strong>
+            <strong>Modelo</strong>
+        </div>
+
+        <div class="typeCilindersContent" id="typeCilindersContent">
+
+            <!-- resultados del buscador de cilindros -->
+            <div id="resultsOfSearch"></div>
+
+            <div id="contentSearched">
+                <!-- ACA SE CARGAN TODOS LOS CILINDROS QUE PROVIENEN DE LA BASE DE DATOS -->
+            </div>
+        </div>
+
+        <div id="specificDataCilinder" class="specificDataCilinder">
+            <div id="inputContent"></div>
+
+            <div class="buttonController">
+                <button id="cancelModification">Cancelar</button>
+                <button id="removeCilinder">Eliminar</button>
+                <button id="saveModified">Guardar</button>
+            </div>
+        </div>
+    </div>
+  </body>
+</html>

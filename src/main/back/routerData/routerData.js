@@ -132,7 +132,6 @@ async function routerData() {
 
         const dateParts = typeof obj.date === "string" ? obj.date.split("/") : [];
 
-
         const imagenesCilindro = req.files?.imgCil || [];
         const imagenesValvula = req.files?.imgValve || [];
         
@@ -159,7 +158,7 @@ async function routerData() {
                 `imgValve='${imagenesValvula.length}'`,
                 `imgCilinder='${imagenesCilindro.length}'`
             ];
-            const updateResult = await answers.updatePendingCilinderPhoto(values, id);
+            const updateResult = await answers.updatePendingCilinderPhoto(values, obj.id);
 
             if (updateResult && updateResult.status === false) {
                 throw new Error(updateResult.message);
