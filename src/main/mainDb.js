@@ -236,6 +236,32 @@ const answers  = {
         `)
         
     },
+    readCilinderForCommitmentShet : (id)=>{
+        return allAnsWer(`
+        SELECT 
+        cs.serialnumber , 
+        cs.brand , 
+        cs.datefab ,
+
+        cs.nameandsurname,
+        (cs.direccion) AS address,
+        (cs.country) AS locality,
+        (cs.provincia) AS province,
+        cs.domain,
+        cs.dni,
+        cs.cp,
+        (cs.brandandmodelcar) AS car,
+        
+
+        (vs.omologation) AS omologation_valve,
+        (vs.serialnumber) AS serialnumber_valve,
+        (vs.brand) AS brand_valve
+
+        FROM cilindersaved cs
+        LEFT JOIN valvesSaved vs ON vs.id_cilindersaved = cs.id
+        WHERE cs.id='${id}';
+        `);
+    },
     readValve : async(args)=>{
         try {
             const valve  = await allAnsWer(`SELECT * FROM valvesSaved WHERE id_cilindersaved = '${args}' `);

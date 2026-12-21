@@ -27,7 +27,11 @@ contextBridge.exposeInMainWorld('pergamino', {
   delteCilinder : (args)=> ipcRenderer.invoke("delteCilinder" , args),
   createTypeCilinder : (args)=> ipcRenderer.invoke("createTypeCilinder" , args),
   printRoadMap  : ()=> ipcRenderer.send("printRoadMap"),
-  readCilinderData : (args)=> ipcRenderer.invoke("readCilinderData" , args)
+  readCilinderData : (args)=> ipcRenderer.invoke("readCilinderData" , args),
+  commitmentSheet : ()=> ipcRenderer.send("commitmentSheet"),
+
+  // commitmet sheet 
+  readCilinderForCommitmentShet: (args) => ipcRenderer.invoke("readCilinderForCommitmentShet", args)
 });
 
 

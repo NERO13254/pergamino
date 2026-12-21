@@ -1,0 +1,105 @@
+
+.containerAll{
+    display: grid;
+    grid-template-rows: 14% 4% 15% 34% 27% 17% 10% 7%;
+    height: auto;
+}
+
+.header{
+    display: grid;
+    grid-template-columns: 52% 1fr;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #c9262d;
+    font-size: 11px;
+    font-family: sans-serif;
+    font-weight: bold;
+}
+.header p {
+    margin: 0;
+    margin-bottom: 5px;
+}
+.imgContent img{
+    height: 74px;
+    display: block;
+}
+h2.title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+p.bodyTxt {
+    font-size: 16px;
+    font-weight: bolder;
+    margin: 0;
+}
+.inputs div {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    border: none;
+}
+.inputs input {
+    border: none;
+    border-bottom: 2px dashed;
+    height: 60px;
+    font-size: 20px;
+    max-width: 131px;
+}
+.infoSerialCils{
+    display: grid;
+    grid-template-columns: 15% 14% 13% 16% 14% 1fr;
+}
+.clientData{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4% 2%;
+}
+.inputClientContainer{
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    align-items: center;
+}
+
+.inputClientContainer input{
+    border: none;
+    border-bottom: 2px dashed;
+    font-size: 20px;
+    height: 40px;
+}
+.firms{
+    display: flex;
+    justify-content: space-around;
+    align-items: end;
+}
+.firms strong {
+    border-top: 2px dashed;
+    width: 27%;
+    text-align: center;
+    padding-top: .5%;
+    font-size: 12px;
+}
+
+.dateContent p, .dateContent strong {
+    font-size: 16px;
+    font-weight: bolder;
+    margin: 0;
+}
+.wsCodeContent{
+    margin: 0;
+
+}
+#printBtn{
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+@media print{
+    #printBtn {
+        display: none;
+    }
+
+    #workshopCode{
+        border: none;
+    }
+}

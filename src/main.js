@@ -165,11 +165,20 @@ ipcMain.handle("createTypeCilinder" , async(e , args)=>{
 });
 
 ipcMain.handle("readCilinderData" , async(e , args)=>{
+  console.log(args);
   return await answers.readCilinderData(args);
 });
 
 ipcMain.on("printRoadMap" ,  ()=>{
   openPrintRoadMapWindow();
+});
+
+ipcMain.on("commitmentSheet" , ()=>{
+  openCommitmentSheet();
+})
+
+ipcMain.handle("readCilinderForCommitmentShet" , async(e , args)=>{
+  return await answers.readCilinderForCommitmentShet(args);
 });
 
 
@@ -223,5 +232,22 @@ function openPrintRoadMapWindow() {
   win.setMenu(null);
   win.loadURL(PRINT_ROAD_MAP_WEBPACK_ENTRY);
  // win.webContents.openDevTools();
+  return win;
+}
+
+function openCommitmentSheet(){
+  const win = new BrowserWindow({
+    width: 1315,
+    height: 700,
+    webPreferences: {
+      preload: PRINT_COMMITMENT_SHEET_PRELOAD_WEBPACK_ENTRY,
+      nodeIntegration: false,
+      contextIsolation: true,
+    },
+  });
+
+  win.setMenu(null);
+  win.loadURL(PRINT_COMMITMENT_SHEET_WEBPACK_ENTRY);
+  //win.webContents.openDevTools();
   return win;
 }

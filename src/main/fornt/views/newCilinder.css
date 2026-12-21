@@ -6,8 +6,8 @@
 }
 #sendCilinderData{
     display: grid;
-    grid-template-columns: 1fr;
-    width: 38%;
+    grid-template-columns: 1fr 1fr;
+    width: 81%;
   
     height: 97vh;
     margin: auto;
@@ -67,7 +67,7 @@ form#sendCilinderData input, form#sendCilinderData select {
 }
 
 #dataCil{
-    height: 97%;
+    height: 40%;
     padding: 0 1%;
     font-size: 10px;
 }

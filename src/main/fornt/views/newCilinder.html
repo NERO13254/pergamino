@@ -16,229 +16,280 @@
 
     <form  id="sendCilinderData">
 
-        <div class="complementaryData">
+        <!-- this container is hidden in default view -->
+        <div id = "complementaryDataContent" class="complementaryDataContent hidden">
+            <h3>Datos generales </h3>
+            <div class="waferData"> 
+                <div class="dataContent"> 
+                    <strong>Dirección</strong> 
+                    <p id="direction"></p> 
+                </div> 
+                <div class="dataContent"> 
+                    <strong>Cuit CRPC</strong> 
+                    <p id="companyCuit"></p> 
+                </div> 
+                <div class="dataContent"> 
+                    <strong>Oblea actual</strong> 
+                    <p id="oldOblea"></p> 
+                </div> 
+                <div class="dataContent"> 
+                    <strong>Marca del vehiculo</strong> 
+                    <p id="brandCar"></p> 
+                </div> 
+                <div class="dataContent"> 
+                    <strong>Modelo del vehiculo</strong> 
+                    <p id="modelCar"></p> 
+                </div> 
+                <div class="dataContent"> 
+                    <strong>Año del vehiculo</strong> 
+                    <p id="yearCar"></p> 
+                </div> 
+                <div class="dataContent"> 
+                    <strong>Numero de interno del usuario </strong> 
+                    <p id="id_client"></p> 
+                </div>                        
+            </div>
 
-            <!-- this container is hidden in default view -->
-            <div id = "complementaryDataContent" class="complementaryDataContent hidden">
-                <h3>Datos generales </h3>
-                <div class="waferData"> 
-                    <div class="dataContent"> 
-                        <strong>Dirección</strong> 
-                        <p id="direction"></p> 
-                    </div> 
-                    <div class="dataContent"> 
-                        <strong>Cuit CRPC</strong> 
-                        <p id="companyCuit"></p> 
-                    </div> 
-                    <div class="dataContent"> 
-                        <strong>Oblea actual</strong> 
-                        <p id="oldOblea"></p> 
-                    </div> 
-                    <div class="dataContent"> 
-                        <strong>Marca del vehiculo</strong> 
-                        <p id="brandCar"></p> 
-                    </div> 
-                    <div class="dataContent"> 
-                        <strong>Modelo del vehiculo</strong> 
-                        <p id="modelCar"></p> 
-                    </div> 
-                    <div class="dataContent"> 
-                        <strong>Año del vehiculo</strong> 
-                        <p id="yearCar"></p> 
-                    </div> 
-                    <div class="dataContent"> 
-                        <strong>Numero de interno del usuario </strong> 
-                        <p id="id_client"></p> 
-                    </div>                        
+
+            <div class="complementaryCilinders">
+                <h3>Datos de los cilindros</h3>
+                <div class="complementaryCilindersGuide">
+                    <strong>Código Homologación</strong>
+                    <strong>Número de Serie</strong>
+                    <strong>Fecha Fab.</strong>
+                    <strong>CRPC</strong>
+                    <strong>Fecha CRPC</strong>
+                    <strong>Código Homologación (Valvula)</strong>
+                    <strong>Número de Serie (Valvula)</strong>
+                </div>
+                
+                <div id="complementaryCilindersContent">
+                    <!-- cilindros complementarios -->
+                </div>
+            </div>
+
+            <div class="complementaryRegulator">
+                <h3>Datos del regulador</h3>
+                <div class="complementaryRegulatorGuide">
+                    <strong>Código Homologación</strong>
+                    <strong>Número de Serie</strong>
+                </div>
+
+                <div id="regulatorsContent">
+                    <!-- aca se agregan los reguladores -->
+                </div>
+            </div>
+        </div>
+
+      
+
+        <!-- user inputs container -->
+        <div class="inputContainer">
+            <!-- type and dni inpnut  -->
+            <div class="doubleContent">
+                <div class="form-group">
+                    <label for="idtype">TIPO DE DNI</label>
+                    <input type="text" name="idtype" id="idtype" placeholder="DNI . . .">
+                </div>
+
+                <div class="form-group">
+                    <label for="dni">Número de DNI</label>
+                    <input type="text" name="dni" id="dni" placeholder="55846956 . . .">
+                </div>
+            </div>   
+
+            <!-- name and surname -->
+            <div class="form-group">
+                <label for="nameandsurname">Nombre y apellido</label>
+                <input type="text" name="nameandsurname" id="nameandsurname" placeholder="Nombre apellido . . .">
+            </div>            
+            
+            <!-- country and cp -->
+            <div class="doubleContent">
+                <div class="form-group">
+                    <label for="country">Localidad </label>
+                    <input type="text" name="country" id="country" placeholder="Pergamino . . .">
+                </div>   
+                
+                <div class="form-group">
+                    <label for="cp">Cod . Postal </label>
+                    <input type="text" name="cp" id="cp" placeholder="1613 . . .">
+                </div>                  
+            </div>
+
+            <!-- provincia -->
+            <div class="form-group">
+                <label for="provincia">Provincia</label>
+                <input type="text" name="provincia" id="provincia" placeholder="Buenos aires . . .">
+            </div>  
+
+            <!-- direccion -->
+            <div class="form-group">
+                <label for="direccion">Dirección / Calle</label>
+                <input type="text" name="direccion" id="direccion" placeholder="Calle 1235 . . .">
+            </div>        
+            
+            <!-- domain -->
+            <div class="form-group">
+                <label for="domain">Dominio</label>
+                <input type="text" name="domain" id="domain" placeholder="ABC123 . . .">
+            </div>             
+        </div>
+
+        <div class="cilinderInputs">
+            <!-- cilinder inputs container-->
+            <div class="inputContainer">
+                <button type="button" id="corroborateCilinderInEnargas">G</button>
+                <div class="doubleContent">
+                    <div class="form-group">
+                        <label for="omologation">Código de Homologación</label>
+                        <input type="text" name="omologation" id="omologation" placeholder="Cod Homologado . . ." maxlength="4">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serialnumber">Número de Serie</label>
+                        <input type="text" name="serialnumber" id="serialnumber" placeholder="Num. Serie . . .">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="brandandmodelcar">Marca y Modelo del Vehículo</label>
+                    <input type="text" name="brandandmodelcar" id="brandandmodelcar" placeholder="Marca y modelo del vehículo . . .">
+                </div>
+                
+                <!-- fabrication dates -->
+                <div class="doubleContent">
+                    <div class="form-group">
+                        <label for="dateFab">Mes de Fabricación</label>
+                        <input type="number" name="dateFab" id="dateFab" placeholder="Mes Fab. . . .">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateFabYear">Año de Fabricación</label>
+                        <input type="number" name="dateFabYear" id="dateFabYear" placeholder="Año Fab. . . .">
+                    </div>
+                </div>
+                <!-- last CRPC dates -->
+                <div class="doubleContent">
+                    <div class="form-group">
+                        <label for="lastCrpc">Mes de último CRPC</label>
+                        <input type="number" name="lastCrpc" id="lastCrpc" placeholder="Crpc Mes . . .">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastCrpcYear">Año de último CRPC</label>
+                        <input type="number" name="lastCrpcYear" id="lastCrpcYear" placeholder="Crpc Año . . .">
+                    </div>
+                </div>
+
+                <div class="doubleContent">
+                    <div class="form-group">
+                        <label for="taramedido">Masa (Tara Medida)</label>
+                        <input type="text" name="taramedido" id="taraestimado" placeholder="Masa . . .">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="volmedido">Volumen Medido</label>
+                        <input type="text" name="volmedido" id="volestimado" placeholder="Vol. . . .">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pec">PEC</label>
+                    <input type="number" name="pec" id="pec" placeholder="PEC . . .">
+                </div>
+            </div>
+
+            <!-- specific data cilinder selected -->
+            <div class="inputContainer" id="dataCil">
+
+                <!-- Caso / Tipo de revisión -->
+                <div class="inputContent">
+                    <label for="case">Tipo de Revisión</label>
+                    <select name="case" id="case" class="dataCil">
+                        <option value="0" selected>Revisión Periódica</option>
+                        <option value="1">Cilindro Condenado</option>
+                    </select>
+
+                    <strong>Fecha de creación : <span id="chekeddate"></span> </strong>
+                </div>
+
+                <!-- Marca -->
+                <div class="inputContent">
+                    <label for="brand">Marca</label>
+                    <strong id="brand_view"></strong>
+                    <input type="hidden" name="brand" id="brand" class="dataCil" value="pedro picasso">
+                </div>
+
+                <!-- Capacidad -->
+                <div class="inputContent">
+                    <label for="capacity">Capacidad</label>
+                    <strong id="capacity_view"></strong>
+                    <input type="hidden" name="capacity" id="capacity" class="dataCil">
+                </div>
+
+                <!-- Diámetro -->
+                <div class="inputContent">
+                    <label for="diametronominal">Diámetro Nominal</label>
+                    <strong id="diametronominal_view"></strong>
+                    <input type="hidden" name="diametronominal" id="diametronominal" class="dataCil">
+                </div>
+
+                <!-- Largo -->
+                <div class="inputContent">
+                    <label for="width">Largo del Cilindro</label>
+                    <strong id="width_view"></strong>
+                    <input type="hidden" name="width" id="width" class="dataCil">
                 </div>
 
 
-                <div class="complementaryCilinders">
-                    <h3>Datos de los cilindros</h3>
-                    <div class="complementaryCilindersGuide">
-                        <strong>Código Homologación</strong>
-                        <strong>Número de Serie</strong>
-                        <strong>Fecha Fab.</strong>
-                        <strong>CRPC</strong>
-                        <strong>Fecha CRPC</strong>
-                        <strong>Código Homologación (Valvula)</strong>
-                        <strong>Número de Serie (Valvula)</strong>
+                
+                <!-- Datos específicos agrupados -->
+                <div class="inputContent" id="defaultSpecificDataCilinder">
+                    
+                    <div class="specificData">
+                        <label for="rulefab">Reglamentación de Fabricación</label>
+                        <strong id="rulefab_view"></strong>
+                        <input type="hidden" name="rulefab" id="rulefab" class="dataCil">
                     </div>
                     
-                    <div id="complementaryCilindersContent">
-                        <!-- cilindros complementarios -->
-                    </div>
-                </div>
-
-                <div class="complementaryRegulator">
-                    <h3>Datos del regulador</h3>
-                    <div class="complementaryRegulatorGuide">
-                        <strong>Código Homologación</strong>
-                        <strong>Número de Serie</strong>
+                    <div class="specificData">
+                        <label for="material">Material</label>
+                        <strong id="material_view"></strong>
+                        <input type="hidden" name="material" id="material" class="material">
                     </div>
 
-                    <div id="regulatorsContent">
-                        <!-- aca se agregan los reguladores -->
+                    <div class="specificData">
+                        <label for="thikness">Espesor</label>
+                        <strong id="thikness_view"></strong>
+                        <input type="hidden" name="thikness" id="thikness" class="dataCil">
                     </div>
-                </div>
-            </div>
 
-        </div>
+                    <div class="specificData">
+                        <label for="coeficent">Coeficiente</label>
+                        <strong id="coeficent_view"></strong>
+                        <input type="hidden" name="coeficent" id="coeficent" class="dataCil">
+                    </div>
 
-        <div></div>
+                    <div class="specificData">
+                        <label for="expansiontotal">Expansión Máxima</label>
+                        <strong id="expansiontotal_view"></strong>
+                        <input type="hidden" name="expansiontotal" id="expansiontotal" class="dataCil">
+                    </div>
 
-        <!-- cilinder inputs container-->
-        <div class="inputContainer">
-            <button type="button" id="corroborateCilinderInEnargas">G</button>
-            <div class="doubleContent">
-                <div class="form-group">
-                    <label for="omologation">Código de Homologación</label>
-                    <input type="text" name="omologation" id="omologation" placeholder="Cod Homologado . . ." maxlength="4">
-                </div>
+                    <div class="specificData">
+                        <label for="expansionpermanente">Expansión Permanente</label>
+                        <strong id="expansionpermanente_view"></strong>
+                        <input type="hidden" name="expansionpermanente" id="expansionpermanente" class="dataCil">
+                    </div>
 
-                <div class="form-group">
-                    <label for="serialnumber">Número de Serie</label>
-                    <input type="text" name="serialnumber" id="serialnumber" placeholder="Num. Serie . . .">
-                </div>
-            </div>
-            
-            <div class="form-group">
-                <label for="brandandmodelcar">Marca y Modelo del Vehículo</label>
-                <input type="text" name="brandandmodelcar" id="brandandmodelcar" placeholder="Marca y modelo del vehículo . . .">
-            </div>
-            
-            <!-- fabrication dates -->
-            <div class="doubleContent">
-                <div class="form-group">
-                    <label for="dateFab">Mes de Fabricación</label>
-                    <input type="number" name="dateFab" id="dateFab" placeholder="Mes Fab. . . .">
                 </div>
 
-                <div class="form-group">
-                    <label for="dateFabYear">Año de Fabricación</label>
-                    <input type="number" name="dateFabYear" id="dateFabYear" placeholder="Año Fab. . . .">
+                <!-- Observaciones -->
+                <div class="inputContent">
+                    <label for="obs">Observaciones</label>
+                    <textarea name="obsTextarea" class="dataGeted" id="obs" placeholder="Observaciones . . ."></textarea>
                 </div>
-            </div>
-            <!-- last CRPC dates -->
-            <div class="doubleContent">
-                <div class="form-group">
-                    <label for="lastCrpc">Mes de último CRPC</label>
-                    <input type="number" name="lastCrpc" id="lastCrpc" placeholder="Crpc Mes . . .">
-                </div>
-
-                <div class="form-group">
-                    <label for="lastCrpcYear">Año de último CRPC</label>
-                    <input type="number" name="lastCrpcYear" id="lastCrpcYear" placeholder="Crpc Año . . .">
-                </div>
-            </div>
-
-            <div class="doubleContent">
-                <div class="form-group">
-                    <label for="taramedido">Masa (Tara Medida)</label>
-                    <input type="text" name="taramedido" id="taraestimado" placeholder="Masa . . .">
-                </div>
-
-                <div class="form-group">
-                    <label for="volmedido">Volumen Medido</label>
-                    <input type="text" name="volmedido" id="volestimado" placeholder="Vol. . . .">
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="pec">PEC</label>
-                <input type="number" name="pec" id="pec" placeholder="PEC . . .">
-            </div>
-        </div>
-
-        <!-- specific data cilinder selected -->
-        <div class="inputContainer" id="dataCil">
-
-            <!-- Caso / Tipo de revisión -->
-            <div class="inputContent">
-                <label for="case">Tipo de Revisión</label>
-                <select name="case" id="case" class="dataCil">
-                    <option value="0" selected>Revisión Periódica</option>
-                    <option value="1">Cilindro Condenado</option>
-                </select>
-
-                <strong>Fecha de creación : <span id="chekeddate"></span> </strong>
-            </div>
-
-            <!-- Marca -->
-            <div class="inputContent">
-                <label for="brand">Marca</label>
-                <strong id="brand_view"></strong>
-                <input type="hidden" name="brand" id="brand" class="dataCil" value="pedro picasso">
-            </div>
-
-            <!-- Capacidad -->
-            <div class="inputContent">
-                <label for="capacity">Capacidad</label>
-                <strong id="capacity_view"></strong>
-                <input type="hidden" name="capacity" id="capacity" class="dataCil">
-            </div>
-
-            <!-- Diámetro -->
-            <div class="inputContent">
-                <label for="diametronominal">Diámetro Nominal</label>
-                <strong id="diametronominal_view"></strong>
-                <input type="hidden" name="diametronominal" id="diametronominal" class="dataCil">
-            </div>
-
-            <!-- Largo -->
-            <div class="inputContent">
-                <label for="width">Largo del Cilindro</label>
-                <strong id="width_view"></strong>
-                <input type="hidden" name="width" id="width" class="dataCil">
-            </div>
-
-
-            
-            <!-- Datos específicos agrupados -->
-            <div class="inputContent" id="defaultSpecificDataCilinder">
-                
-                <div class="specificData">
-                    <label for="rulefab">Reglamentación de Fabricación</label>
-                    <strong id="rulefab_view"></strong>
-                    <input type="hidden" name="rulefab" id="rulefab" class="dataCil">
-                </div>
-                
-                <div class="specificData">
-                    <label for="material">Material</label>
-                    <strong id="material_view"></strong>
-                    <input type="hidden" name="material" id="material" class="material">
-                </div>
-
-                <div class="specificData">
-                    <label for="thikness">Espesor</label>
-                    <strong id="thikness_view"></strong>
-                    <input type="hidden" name="thikness" id="thikness" class="dataCil">
-                </div>
-
-                <div class="specificData">
-                    <label for="coeficent">Coeficiente</label>
-                    <strong id="coeficent_view"></strong>
-                    <input type="hidden" name="coeficent" id="coeficent" class="dataCil">
-                </div>
-
-                <div class="specificData">
-                    <label for="expansiontotal">Expansión Máxima</label>
-                    <strong id="expansiontotal_view"></strong>
-                    <input type="hidden" name="expansiontotal" id="expansiontotal" class="dataCil">
-                </div>
-
-                <div class="specificData">
-                    <label for="expansionpermanente">Expansión Permanente</label>
-                    <strong id="expansionpermanente_view"></strong>
-                    <input type="hidden" name="expansionpermanente" id="expansionpermanente" class="dataCil">
-                </div>
-
-            </div>
-
-            <!-- Observaciones -->
-            <div class="inputContent">
-                <label for="obs">Observaciones</label>
-                <textarea name="obsTextarea" class="dataGeted" id="obs" placeholder="Observaciones . . ."></textarea>
             </div>
         </div>
 

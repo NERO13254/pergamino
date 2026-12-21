@@ -4,6 +4,16 @@ function normalizeData(obj) {
   const toUpperStr = (val) => (val !== undefined && val !== null) ? String(val).toUpperCase() : null;
   const chekeddate = obj?.chekeddate.toUpperCase();
   return {
+    // información del usuari
+    idtype: toUpperStr(obj?.idtype),
+    dni: toUpperStr(obj?.dni),
+    nameandsurname: toUpperStr(obj?.nameandsurname),
+    country: toUpperStr(obj?.country),
+    cp: toUpperStr(obj?.cp),
+    provincia: toUpperStr(obj?.provincia),
+    direccion: toUpperStr(obj?.direccion),
+    domain: toUpperStr(obj?.domain),
+
     omologation: toUpperStr(obj?.omologation),
     serialnumber: toUpperStr(obj?.serialnumber),
     brandandmodelcar: toUpperStr(obj?.brandandmodelcar),

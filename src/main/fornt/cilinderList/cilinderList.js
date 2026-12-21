@@ -106,4 +106,13 @@ window.addEventListener('DOMContentLoaded', async () => {
     }
     window.pergamino.printRoadMap();
   });
+
+  // al seleccionar carta de compromiso
+  document.getElementById("commitmentSheet").addEventListener("click" , ()=>{
+        if(!localStorage.getItem("idCilinderSaved")){
+      shortAlert("Error" , "Debe seleccionar un cilindro para imprimir" , alertContent);
+      return;
+    }
+    window.pergamino.commitmentSheet();
+  })
 });

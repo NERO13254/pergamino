@@ -66,6 +66,14 @@ const config = {
             },
           },
           {
+            html: './src/main/fornt/views/commitmentSheet.html',
+            js: './src/main/fornt/commitmentSheet/commitmentSheet.js',
+            name : 'print_commitment_sheet',
+            preload : {
+              js: './src/preload.js',
+            }
+          },
+          {
             html: './src/main/fornt/views/printRoadMap.html',
             js: './src/main/fornt/printRoadMap/printRoadMap.js',
             name: 'print_road_map',

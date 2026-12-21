@@ -38,7 +38,6 @@ async function submitFunctions(e , {elements , idCilinder}) {
     await updateWorkFlow({data , idCilinder}) : 
     await createWorkFlow({ data , elements });
 
-    console.log(cil);
 
     if(!cil.status){
         return shortAlert("Error al crear el cilindro" , createCil.message , elements.satusDiv);
