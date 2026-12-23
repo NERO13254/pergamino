@@ -16,7 +16,6 @@ window.onload = async()=>{
     if(idCilinder){
         // obtiene de la capa de servicios el cilindro
         const cilinderData = await window.pergamino.readOnlyCilinder(idCilinder);
-        console.log(cilinderData);
 
         if (cilinderData.length>0) {
             insertData(cilinderData[0]);
@@ -51,7 +50,6 @@ window.onload = async()=>{
 
        insertComplementaryData(parseData , elements);
        const dataProcesed =  cilinderMapper({parseData , pendingCil : {} } , document.getElementById("serialnumber").value.trim());
-       console.log(dataProcesed);
 
        insertData(dataProcesed);
     });

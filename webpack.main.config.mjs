@@ -6,6 +6,9 @@ export default {
    * that runs in the main process.
    */
   entry: './src/main.js',
+  externals: {
+    sqlite3: 'commonjs sqlite3',
+  },
   module: {
     rules,
   },

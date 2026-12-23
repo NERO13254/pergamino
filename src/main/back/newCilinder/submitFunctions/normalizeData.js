@@ -3,6 +3,8 @@ function normalizeData(obj) {
   // Función auxiliar para convertir a String y Mayúsculas de forma segura
   const toUpperStr = (val) => (val !== undefined && val !== null) ? String(val).toUpperCase() : null;
   const chekeddate = obj?.chekeddate.toUpperCase();
+
+  console.log(obj);
   return {
     // información del usuari
     idtype: toUpperStr(obj?.idtype),
@@ -13,6 +15,8 @@ function normalizeData(obj) {
     provincia: toUpperStr(obj?.provincia),
     direccion: toUpperStr(obj?.direccion),
     domain: toUpperStr(obj?.domain),
+    wafer : toUpperStr(obj?.wafer),
+    workshopcode : toUpperStr(obj?.workshopcode),
 
     omologation: toUpperStr(obj?.omologation),
     serialnumber: toUpperStr(obj?.serialnumber),

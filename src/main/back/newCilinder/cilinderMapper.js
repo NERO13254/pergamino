@@ -23,7 +23,7 @@ function cilinderMapper({parseData, pendingCil} , cilinderSerialNumber) {
         "dateFabYear":fab.year,
         "brandandmodelcar": `${cilFromWeb.Marca} ${cilFromWeb.Modelo}`,
         "domain" : cilFromWeb.Dominio,
-
+        "wafer" : cilFromWeb.ObleaActual,
         
         "taraestimado": cilMovil?.volume ?? "",
         "volestimado" : cilMovil?.mass ?? "",

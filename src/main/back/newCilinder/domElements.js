@@ -3,6 +3,7 @@ const { uiElements } = require("../../utilities/uiElements");
 
  function domElements() {
     const elements = [
+        { tag: "#wafer" , name : "wafer"},
         { tag: "#scanDni" , name: "scanDni"},
         { tag: "#measureMentCilinder", name: "measureMentCilinder" },
         { tag: "#idtype", name: "idtype" },
@@ -22,6 +23,7 @@ const { uiElements } = require("../../utilities/uiElements");
         { tag: "#lastCrpcYear",  name: "lastCrpcYear" },
         { tag:"#backBtn" , name : "backBtn"},
         { tag :"#reportStatus" , name : "statusDiv"},
+        { tag : "#createWaferTable" , name : "createWaferTable"},
 
         { tag: "#pec",  name: "pec" },
         { tag: "#workshopcode", name: "workshopcode" },

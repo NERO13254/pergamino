@@ -142,11 +142,13 @@ async function mainDb(){
         PRIMARY KEY("id" AUTOINCREMENT)
     );
     `;
+
+
     await runAnswer(createTable);
     await runAnswer(createTypeCilinders);
     await runAnswer(valvesSaved);
     await runAnswer(createPendingCilinderPhoto);   
-    
+
     } catch (error) {
         console.error(error);
     }
@@ -242,6 +244,9 @@ const answers  = {
         cs.serialnumber , 
         cs.brand , 
         cs.datefab ,
+        (cs.workshopcode) AS workshopCode,
+        cs.wafer,    
+
 
         cs.nameandsurname,
         (cs.direccion) AS address,

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<script defer src="/print_commitment_sheet/index.js"></script></head>
+<body>
+
+    <button id="printBtn">Imprimir</button>
+
+    <div class="containerAll">
+        <div class="header">
+            <div class="imgContent">
+                <img alt="Logo">
+            </div>
+
+            <div class="contact">            
+                <p>3 de noviembre 970</p>
+                <p>Pergamino - Prov. de Bs.As.</p>
+                <p>Tel.: 2477-410724</p>
+                <p>Cel: 2477-679763</p>
+                <p>Cel: 2477-559002</p>
+                <p>E-mail: gncandressapec@gmail.com</p>
+            </div>
+        </div>
+
+        <h2 class="title">CARTA DE COMPROMISO DE CONFORMIDAD</h2>
+
+        <p class="bodyTxt">
+            Señores de: <br>
+            Me dirijo a ustedes con relación a lo dispuesto en el procedimiento de implementación de la
+            REVISIÓN PERIÓDICA DE CILINDROS PARA GNC, Anexo III, Norma NAG-S 244, que
+            forma parte de la normativa del ENTE NACIONAL REGULADOR DEL GAS, al respecto
+            manifiesto mi conformidad para el supuesto caso que el cilindro y/o válvula resultare condenado,
+            con la consiguiente destrucción por la aplicación de la normativa mencionada. Referente a la
+            válvula, eximo de responsabilidad al CENTRO DE REVISIÓN, si la misma se dañara o rompiera
+            como consecuencia del desarme. Dicha conformidad se refiere a los siguientes cilindros y
+            válvulas de mi propiedad:
+        </p>
+        <!-- tabla de valvulas y cilindros -->
+        <div class="frameContainer">
+            
+            <!-- guia de cilindros -->
+            <div class="infoSerialCils" id="infoSerialCils">
+                <strong>CILINDRO N°</strong>
+                <strong>MARCA</strong>
+                <strong>CAP.</strong>
+                <strong>FECHA FAB</strong>
+                <strong>VALVULA</strong>
+                <strong>OBSERVACIONES</strong>
+            </div>
+            
+            <!-- aca van cargados todos los inputs de los cilindros-->
+            <div class="inputs" id="info">
+                <div>
+                    <input type="text" id="serialnumber">
+                    <input type="text" id="brand">
+                    <input type="text" id="capacity">
+                    <input type="text" id="datefab">
+
+                    <input type="text" id="omologation_valve">
+                    <input type="text" id="serialnumber_valve">
+                    <input type="text" id="brand_valve">
+                </div>
+                
+                <div>
+                    <input type="text" id="serialnumber1">
+                    <input type="text" id="brand1">
+                    <input type="text" id="capacity1">
+                    <input type="text" id="datefab1">
+
+                    <input type="text" id="omologation_valve1">
+                    <input type="text" id="serialnumber_valve1">
+                    <input type="text" id="brand_valve1">
+                </div>
+                
+                <div>
+                    <input type="text" id="serialnumber2">
+                    <input type="text" id="brand2">
+                    <input type="text" id="capacity2">
+                    <input type="text" id="datefab2">
+
+                    <input type="text" id="omologation_valve2">
+                    <input type="text" id="serialnumber_valve2">
+                    <input type="text" id="brand_valve2">
+                </div>
+                
+                <div>
+                    <input type="text" id="serialnumber3">
+                    <input type="text" id="brand3">
+                    <input type="text" id="capacity3">
+                    <input type="text" id="datefab3">
+
+                    <input type="text" id="omologation_valve3">
+                    <input type="text" id="serialnumber_valve3">
+                    <input type="text" id="brand_valve3">
+                </div>
+            </div>
+        </div>
+
+        <!-- datos del cliente -->
+        <div class="clientData">
+            <div class="inputClientContainer"> 
+                <strong>Propietario:</strong>
+                <input type="text"name="inputContent" class="userData" id="nameandsurname"> 
+            </div>
+            <div class="inputClientContainer">
+                <strong>DNI,LC Nº:</strong>
+                <input type="text" name="inputContent" class="userData" id="dni">
+            </div>           
+            <div class="inputClientContainer">
+                <strong>DIRECCION:</strong>
+                <input type="text" name="inputContent" class="userData" id="address">   
+            </div>
+            <div class="inputClientContainer">
+                <strong>TELEFONO:</strong>
+                <input type="text" name="inputContent" class="userData" id="phone">   
+            </div>            
+            <div class="inputClientContainer">
+                <strong>LOCALIDAD:</strong>
+                <input name="inputContent" class="userData" id="locality">
+            </div>
+            <div class="inputClientContainer">
+                <strong>CP:</strong>
+                <input name="inputContent" class="userData" id="cp">
+            </div>
+            <div class="inputClientContainer">
+                <strong>PROVINCIA:</strong>
+                <input name="inputContent" class="userData" id="province">
+            </div>
+            <div class="inputClientContainer">
+                <strong>vehículo:</strong>
+                <input type="text" name="inputContent" class="userData" id="car">   
+            </div>   
+            <div class="inputClientContainer">
+                <strong>DOMINIO:</strong>
+                <input type="text" name="inputContent" class="userData" id="domain">
+            </div>                   
+            <div class="inputClientContainer">
+                <strong>OBLEA N°:</strong>
+                <input type="text" class="userData" id="wafer">
+            </div>
+        </div>
+
+        <!-- firmas y sellos -->
+        <div class="firms">
+            <strong>Firma y Sello del Instalador <br> Aclaración y N° de Documento</strong>
+            <strong>Firma y Aclaración del Propietario</strong>
+        </div>
+
+        <!-- fecha  -->
+        <div class="dateContent">
+            <strong>Señor Propietario de los cilindros:</strong>
+            <p>
+                Acuso recibo de su carta de conformidad con fecha <span id="dateContent"></span> 
+                de los cilindros que alli se detallan; aceptando
+                llevar a cabo la Revisión Periódica de lo mismo y 
+                las tareas complementarias por su cuenta y orden
+            </p>
+
+        </div>
+
+        <!-- codigo del taller -->
+         <p class="wsCodeContent">Codigo del taller : <input type="text" id="workshopCode"/> </p>
+
+        <img alt="firma" id="firma">
+    </div>
+</body>
+</html>

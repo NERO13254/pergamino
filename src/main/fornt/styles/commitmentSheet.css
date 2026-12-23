@@ -93,6 +93,12 @@ p.bodyTxt {
     left: 0;
     top: 0;
 }
+#firma{
+    position: absolute;
+    width: 207px;
+    left: 700px;
+    top: 845px;
+}
 
 @media print{
     #printBtn {

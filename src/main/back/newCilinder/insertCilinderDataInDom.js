@@ -1,6 +1,7 @@
 function insertCilinderDataInDom(obj , elements){
     
     Object.keys(obj).forEach(key =>{ 
+
         const node = elements?.[key] ?? elements?.[`${key}_view`];
         const value = obj[key];
         if(!node) return;
