@@ -96,8 +96,8 @@ p.bodyTxt {
 #firma{
     position: absolute;
     width: 207px;
-    left: 700px;
-    top: 845px;
+    left: 200px;
+    top: 870px;
 }
 
 @media print{
