@@ -1,10 +1,13 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
+import fs from 'node:fs';
+import path from 'node:path';
 import started from 'electron-squirrel-startup';
 import { answers, mainDb } from './main/mainDb';
 import { readCilindersFromDb } from './main/back/readCilindersFromDb';
 import { scrappCilinder } from './main/back/puppetter/scrappCilinder';
 import { updateElectronApp } from 'update-electron-app';
 import { routerData } from './main/back/routerData/routerData';
+import { corroborateDomainWithPuppeter } from './main/back/puppetter/corroborateDomainWithPuppeter';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -14,29 +17,41 @@ updateElectronApp();
 
 ipcMain.handle('cilinders:read', () => readCilindersFromDb());
 
-const createWindow = () => {
-  // Create the browser window.
-  const mainWindow = new BrowserWindow({
-    width: 1315,
-    height: 700,
-    webPreferences: {
-      preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
-      nodeIntegration: false,
-      contextIsolation: true,
-    },
+ipcMain.handle("readTextFile", async (_event, filePath) => {
+  const targetPath = path.resolve(filePath);
+
+  if (!fs.existsSync(targetPath)) {
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    fs.writeFileSync(targetPath, "", "utf8");
+  }
+
+  return fs.readFileSync(targetPath, "utf8");
+});
+
+ipcMain.handle("saveUbication", async (_event, { filePath, ubications }) => {
+  const targetPath = path.resolve(filePath);
+
+  if (fs.existsSync(targetPath)) {
+    const stat = fs.statSync(targetPath);
+    if (stat.isDirectory()) {
+      fs.rmSync(targetPath, { recursive: true, force: true });
+    }
+  }
+
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  if (!fs.existsSync(targetPath)) {
+    fs.writeFileSync(targetPath, "", "utf8");
+  }
+
+  const oldUbications = fs.readFileSync(targetPath, "utf8").split("\n");
+  const paramNotIncluded = oldUbications.filter((param) => {
+    const paramId = param.split(":")[0];
+    return paramId && !ubications.find((data) => data.split(":")[0] === paramId);
   });
 
-  mainWindow.webContents.on('preload-error', (_event, preloadPath, error) => {
-    console.error(`Falló el preload (${preloadPath}):`, error);
-  });
-
-  // and load the index.html of the app.
-  mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
-
-  // Open the DevTools.
-  //mainWindow.webContents.openDevTools();
-  return mainWindow;
-};
+  fs.writeFileSync(targetPath, [...ubications, ...paramNotIncluded].join("\n"), "utf8");
+  return true;
+});
 
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
@@ -48,7 +63,7 @@ app.whenReady().then(async () => {
 
   // crea la tabla en caso de no existir
   await mainDb();
-  mainWindow = createWindow();
+  mainWindow = open_window(MAIN_WINDOW_WEBPACK_ENTRY, MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY);
 
   // inicia el servidor
   const appData = app.getPath('userData');
@@ -66,7 +81,7 @@ app.whenReady().then(async () => {
   // dock icon is clicked and there are no other windows open.
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
-      mainWindow = createWindow();
+      mainWindow = open_window(MAIN_WINDOW_WEBPACK_ENTRY, MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY);
     }
   });
 });
@@ -80,15 +95,37 @@ app.on('window-all-closed', () => {
   }
 });
 
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and import them here.
+
+// home
+ipcMain.on("seeCilinders" , ()=>{
+  open_window(CILINDER_LIST_WEBPACK_ENTRY , CILINDER_LIST_PRELOAD_WEBPACK_ENTRY);
+});
+
+ipcMain.on("openProducts" , ()=>{
+  open_window(PRODUCTS_WEBPACK_ENTRY , PRODUCTS_PRELOAD_WEBPACK_ENTRY);
+});
+
+// ---- ends home
+
+// products
+ipcMain.handle("createProudct" , async(e , args)=>{
+  return await answers.createProudct(args);
+});
+ipcMain.handle("readAllProducts" , async(e , args)=>{
+  return await answers.readAllProducts();
+});
+//---- ends prodcuts
 
 ipcMain.on('newCilinder', () => {
-  openNewCilinderWindow();
+  open_window(NEW_CILINDER_WEBPACK_ENTRY, NEW_CILINDER_PRELOAD_WEBPACK_ENTRY, { hideMenu: true });
 });
 
 ipcMain.on("openTypeCilinders" , ()=>{
-  openTypeCilindersWindow();
+  open_window(TYPE_CILINDERS_WEBPACK_ENTRY, TYPE_CILINDERS_PRELOAD_WEBPACK_ENTRY, { hideMenu: true });
+});
+
+ipcMain.on("compromisSheet" , ()=>{
+  open_window(COMPROMIS_SHEET_WEBPACK_ENTRY , COMPROMIS_SHEET_PRELOAD_WEBPACK_ENTRY )
 });
 
 ipcMain.handle("readAllCilinders" , async()=>{
@@ -170,84 +207,50 @@ ipcMain.handle("readCilinderData" , async(e , args)=>{
 });
 
 ipcMain.on("printRoadMap" ,  ()=>{
-  openPrintRoadMapWindow();
+  open_window(PRINT_ROAD_MAP_WEBPACK_ENTRY, PRINT_ROAD_MAP_PRELOAD_WEBPACK_ENTRY, { hideMenu: true });
 });
 
 ipcMain.on("commitmentSheet" , ()=>{
-  openCommitmentSheet();
+  open_window(PRINT_COMMITMENT_SHEET_WEBPACK_ENTRY, PRINT_COMMITMENT_SHEET_PRELOAD_WEBPACK_ENTRY, { hideMenu: true });
 })
+
 
 ipcMain.handle("readCilinderForCommitmentShet" , async(e , args)=>{
   return await answers.readCilinderForCommitmentShet(args);
 });
 
+// compromis shet
+ipcMain.handle("searchClient" , async(e , args)=>{
+  return await answers.readClientForDni(args);
+});
+ipcMain.handle("corroborateDomainWithPuppeter" , async(e , args)=>{
+  return await corroborateDomainWithPuppeter(args);
+});
 
+// print Wafer
+ipcMain.on("printWafer" , (e , args)=>{
+  open_window(PRINT_WAFER_WEBPACK_ENTRY , PRINT_WAFER_PRELOAD_WEBPACK_ENTRY);
+});
 
-//private helpers
-function openNewCilinderWindow() {
-  const win = new BrowserWindow({
+function open_window(url, preload, { hideMenu = false } = {}) {
+  const window = new BrowserWindow({
     width: 1315,
     height: 700,
     webPreferences: {
-      preload: NEW_CILINDER_PRELOAD_WEBPACK_ENTRY,
+      preload,
       nodeIntegration: false,
       contextIsolation: true,
     },
   });
 
-  //win.setMenu(null);
-  win.loadURL(NEW_CILINDER_WEBPACK_ENTRY);
-  //win.webContents.openDevTools();
-  return win;
-}
-
-function openTypeCilindersWindow() {
-  const win = new BrowserWindow({
-    width: 1315,
-    height: 700,
-    webPreferences: {
-      preload: TYPE_CILINDERS_PRELOAD_WEBPACK_ENTRY,
-      nodeIntegration: false,
-      contextIsolation: true,
-    },
+  window.webContents.on('preload-error', (_event, preloadPath, error) => {
+    console.error(`Falló el preload (${preloadPath}):`, error);
   });
 
-  win.setMenu(null);
-  win.loadURL(TYPE_CILINDERS_WEBPACK_ENTRY);
-  //win.webContents.openDevTools();
-  return win;
-}
+  if (hideMenu) {
+    window.setMenu(null);
+  }
 
-function openPrintRoadMapWindow() {
-  const win = new BrowserWindow({
-    width: 1315,
-    height: 700,
-    webPreferences: {
-      preload: PRINT_ROAD_MAP_PRELOAD_WEBPACK_ENTRY,
-      nodeIntegration: false,
-      contextIsolation: true,
-    },
-  });
-
-  win.setMenu(null);
-  win.loadURL(PRINT_ROAD_MAP_WEBPACK_ENTRY);
- // win.webContents.openDevTools();
-  return win;
-}
-
-function openCommitmentSheet(){
-  const win = new BrowserWindow({
-    width: 1315,
-    height: 700,
-    webPreferences: {
-      preload: PRINT_COMMITMENT_SHEET_PRELOAD_WEBPACK_ENTRY,
-      nodeIntegration: false,
-      contextIsolation: true,
-    },
-  });
-
-  win.setMenu(null);
-  win.loadURL(PRINT_COMMITMENT_SHEET_WEBPACK_ENTRY);
-  //win.webContents.openDevTools();
-  return win;
+  window.loadURL(url);
+  return window;
 }

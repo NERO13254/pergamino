@@ -1,0 +1,56 @@
+*{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.searcher{
+    height: 50px;
+    background: #3F51B5;
+    display: flex;
+    justify-content: center;
+}
+.searcher input , .searcher button , .searcher input::placeholder{
+    background-color: transparent;
+    border: none;
+    color: white;
+}
+
+.guide , .productContent{
+    display: grid;
+    grid-template-columns: 1fr 20% 30% 10%;
+}
+.guide{
+    height: 30px;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+    font-size: 12px;
+}
+.show{
+    display: none !important;
+}
+.newProductController{
+    position: fixed;
+    width: 50%;
+    height: 60vh;
+    left: 25%;
+    top: 10vh;
+    background: white;
+    padding: 2%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0 5%;
+}
+.productContent {
+    height: 35px;
+    font-size: 12px;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+}
+.productContent button {
+    background: transparent;
+    border: none;
+    border-left: 1px solid #ccc;
+    cursor: pointer;
+    font-size: 11px;
+}

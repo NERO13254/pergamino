@@ -1,3 +1,5 @@
+import '../styles/cilinderList.css';
+
 const { createMovilCilinder } = require("../../back/cilinderList/createMovilCilinder");
 const { filterCilinder } = require("../../back/cilinderList/filterCilinder");
 const { readCilinderMovil } = require("../../back/cilinderList/readCilinderMovil");
@@ -109,10 +111,14 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   // al seleccionar carta de compromiso
   document.getElementById("commitmentSheet").addEventListener("click" , ()=>{
-        if(!localStorage.getItem("idCilinderSaved")){
+    if(!localStorage.getItem("idCilinderSaved")){
       shortAlert("Error" , "Debe seleccionar un cilindro para imprimir" , alertContent);
       return;
     }
     window.pergamino.commitmentSheet();
-  })
+  });
+
+  document.getElementById("compromisSheet").addEventListener("click" , ()=>{
+    window.pergamino.compromisSheet();
+  });
 });

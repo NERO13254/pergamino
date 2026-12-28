@@ -11,6 +11,21 @@ import { PublisherGitHub } from '@electron-forge/publisher-github';
 const config = {
   packagerConfig: {
     asar: true,
+    ignore: (file) => {
+      if (!file) return false;
+
+      const normalizedFile = file.replace(/\\/g, '/');
+      const isWebpackOutput = /^\/?\.webpack(?:\/|$)/.test(normalizedFile);
+      const isNodeModulesRoot = /^\/?node_modules\/?$/.test(normalizedFile);
+      const isSqliteRuntimeDependency =
+        /^\/?node_modules\/(?:sqlite3|bindings|file-uri-to-path)(?:\/|$)/.test(
+          normalizedFile,
+        );
+
+      if (!isWebpackOutput && !isNodeModulesRoot && !isSqliteRuntimeDependency)
+        return true;
+      return /[^/\\]+\.c?js\.map$/.test(file);
+    },
   },
   rebuildConfig: {},
   makers: [
@@ -42,9 +57,41 @@ const config = {
         config: './webpack.renderer.config.mjs',
         entryPoints: [
           {
-            html: './src/index.html',
-            js: './src/renderer.js',
+            html : './src/main/fornt/products/products.html',
+            js : './src/main/fornt/products/products.js',
+            name : 'products',
+            preload : {
+              js : './src/preload.js'
+            }
+          },
+          {
+            html: './src/main/fornt/printWafer/printWafer.html',
+            js: './src/main/fornt/printWafer/printWafer.js',
+            name : "print_wafer",
+            preload : {
+              js: './src/preload.js'
+            }
+          },
+          {
+            html: './src/main/fornt/printCompromisSheet/printCompromisSheet.html',
+            js : './src/main/fornt/printCompromisSheet/printCompromisSheet.js',
+            name : 'compromis_sheet'
+            ,preload : {
+              js : './src/preload.js'
+            }
+          },
+          {
+            html : './src/main/fornt/home/home.html',
+            js : './src/main/fornt/home/home.js',
             name: 'main_window',
+            preload: {
+              js : './src/preload.js'
+            }
+          },
+          {
+            html: './src/main/fornt/cilinderList/cilinderList.html',
+            js: './src/main/fornt/cilinderList/cilinderList.js',
+            name: 'cilinder_list',
             preload: {
               js: './src/preload.js',
             },
@@ -68,10 +115,10 @@ const config = {
           {
             html: './src/main/fornt/views/commitmentSheet.html',
             js: './src/main/fornt/commitmentSheet/commitmentSheet.js',
-            name : 'print_commitment_sheet',
-            preload : {
+            name: 'print_commitment_sheet',
+            preload: {
               js: './src/preload.js',
-            }
+            },
           },
           {
             html: './src/main/fornt/views/printRoadMap.html',

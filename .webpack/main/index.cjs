@@ -31043,13 +31043,21 @@ module.exports = {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var electron__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! electron */ "electron");
-/* harmony import */ var electron_squirrel_startup__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! electron-squirrel-startup */ "./node_modules/electron-squirrel-startup/index.js");
-/* harmony import */ var electron_squirrel_startup__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(electron_squirrel_startup__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _main_mainDb__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./main/mainDb */ "./src/main/mainDb.js");
-/* harmony import */ var _main_back_readCilindersFromDb__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./main/back/readCilindersFromDb */ "./src/main/back/readCilindersFromDb.js");
-/* harmony import */ var _main_back_puppetter_scrappCilinder__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./main/back/puppetter/scrappCilinder */ "./src/main/back/puppetter/scrappCilinder.js");
-/* harmony import */ var update_electron_app__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! update-electron-app */ "./node_modules/update-electron-app/dist/index.js");
-/* harmony import */ var _main_back_routerData_routerData__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./main/back/routerData/routerData */ "./src/main/back/routerData/routerData.js");
+/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! node:fs */ "node:fs");
+/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(node_fs__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! node:path */ "node:path");
+/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(node_path__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var electron_squirrel_startup__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! electron-squirrel-startup */ "./node_modules/electron-squirrel-startup/index.js");
+/* harmony import */ var electron_squirrel_startup__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(electron_squirrel_startup__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _main_mainDb__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./main/mainDb */ "./src/main/mainDb.js");
+/* harmony import */ var _main_back_readCilindersFromDb__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./main/back/readCilindersFromDb */ "./src/main/back/readCilindersFromDb.js");
+/* harmony import */ var _main_back_puppetter_scrappCilinder__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./main/back/puppetter/scrappCilinder */ "./src/main/back/puppetter/scrappCilinder.js");
+/* harmony import */ var update_electron_app__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! update-electron-app */ "./node_modules/update-electron-app/dist/index.js");
+/* harmony import */ var _main_back_routerData_routerData__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./main/back/routerData/routerData */ "./src/main/back/routerData/routerData.js");
+/* harmony import */ var _main_back_puppetter_corroborateDomainWithPuppeter__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./main/back/puppetter/corroborateDomainWithPuppeter */ "./src/main/back/puppetter/corroborateDomainWithPuppeter.js");
+
+
+
 
 
 
@@ -31059,36 +31067,48 @@ __webpack_require__.r(__webpack_exports__);
 
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
-if ((electron_squirrel_startup__WEBPACK_IMPORTED_MODULE_1___default())) {
+if ((electron_squirrel_startup__WEBPACK_IMPORTED_MODULE_3___default())) {
   electron__WEBPACK_IMPORTED_MODULE_0__.app.quit();
 }
-;(0,update_electron_app__WEBPACK_IMPORTED_MODULE_5__.updateElectronApp)();
+;(0,update_electron_app__WEBPACK_IMPORTED_MODULE_7__.updateElectronApp)();
 
-electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle('cilinders:read', () => (0,_main_back_readCilindersFromDb__WEBPACK_IMPORTED_MODULE_3__.readCilindersFromDb)());
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle('cilinders:read', () => (0,_main_back_readCilindersFromDb__WEBPACK_IMPORTED_MODULE_5__.readCilindersFromDb)());
 
-const createWindow = () => {
-  // Create the browser window.
-  const mainWindow = new electron__WEBPACK_IMPORTED_MODULE_0__.BrowserWindow({
-    width: 1315,
-    height: 700,
-    webPreferences: {
-      preload: 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\main_window\\preload.cjs',
-      nodeIntegration: false,
-      contextIsolation: true,
-    },
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readTextFile", async (_event, filePath) => {
+  const targetPath = node_path__WEBPACK_IMPORTED_MODULE_2___default().resolve(filePath);
+
+  if (!node_fs__WEBPACK_IMPORTED_MODULE_1___default().existsSync(targetPath)) {
+    node_fs__WEBPACK_IMPORTED_MODULE_1___default().mkdirSync(node_path__WEBPACK_IMPORTED_MODULE_2___default().dirname(targetPath), { recursive: true });
+    node_fs__WEBPACK_IMPORTED_MODULE_1___default().writeFileSync(targetPath, "", "utf8");
+  }
+
+  return node_fs__WEBPACK_IMPORTED_MODULE_1___default().readFileSync(targetPath, "utf8");
+});
+
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("saveUbication", async (_event, { filePath, ubications }) => {
+  const targetPath = node_path__WEBPACK_IMPORTED_MODULE_2___default().resolve(filePath);
+
+  if (node_fs__WEBPACK_IMPORTED_MODULE_1___default().existsSync(targetPath)) {
+    const stat = node_fs__WEBPACK_IMPORTED_MODULE_1___default().statSync(targetPath);
+    if (stat.isDirectory()) {
+      node_fs__WEBPACK_IMPORTED_MODULE_1___default().rmSync(targetPath, { recursive: true, force: true });
+    }
+  }
+
+  node_fs__WEBPACK_IMPORTED_MODULE_1___default().mkdirSync(node_path__WEBPACK_IMPORTED_MODULE_2___default().dirname(targetPath), { recursive: true });
+  if (!node_fs__WEBPACK_IMPORTED_MODULE_1___default().existsSync(targetPath)) {
+    node_fs__WEBPACK_IMPORTED_MODULE_1___default().writeFileSync(targetPath, "", "utf8");
+  }
+
+  const oldUbications = node_fs__WEBPACK_IMPORTED_MODULE_1___default().readFileSync(targetPath, "utf8").split("\n");
+  const paramNotIncluded = oldUbications.filter((param) => {
+    const paramId = param.split(":")[0];
+    return paramId && !ubications.find((data) => data.split(":")[0] === paramId);
   });
 
-  mainWindow.webContents.on('preload-error', (_event, preloadPath, error) => {
-    console.error(`Falló el preload (${preloadPath}):`, error);
-  });
-
-  // and load the index.html of the app.
-  mainWindow.loadURL('http://localhost:3001/main_window/index.html');
-
-  // Open the DevTools.
-  //mainWindow.webContents.openDevTools();
-  return mainWindow;
-};
+  node_fs__WEBPACK_IMPORTED_MODULE_1___default().writeFileSync(targetPath, [...ubications, ...paramNotIncluded].join("\n"), "utf8");
+  return true;
+});
 
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
@@ -31099,12 +31119,12 @@ electron__WEBPACK_IMPORTED_MODULE_0__.app.whenReady().then(async () => {
 
 
   // crea la tabla en caso de no existir
-  await (0,_main_mainDb__WEBPACK_IMPORTED_MODULE_2__.mainDb)();
-  mainWindow = createWindow();
+  await (0,_main_mainDb__WEBPACK_IMPORTED_MODULE_4__.mainDb)();
+  mainWindow = open_window('http://localhost:3001/main_window/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\main_window\\preload.cjs');
 
   // inicia el servidor
   const appData = electron__WEBPACK_IMPORTED_MODULE_0__.app.getPath('userData');
-  const expressServer = await (0,_main_back_routerData_routerData__WEBPACK_IMPORTED_MODULE_6__.routerData)(appData);
+  const expressServer = await (0,_main_back_routerData_routerData__WEBPACK_IMPORTED_MODULE_8__.routerData)(appData);
   const port = 3000;
   const onServerListening = () => {
     console.log(`server corriendo en puerto ${port}`);
@@ -31118,7 +31138,7 @@ electron__WEBPACK_IMPORTED_MODULE_0__.app.whenReady().then(async () => {
   // dock icon is clicked and there are no other windows open.
   electron__WEBPACK_IMPORTED_MODULE_0__.app.on('activate', () => {
     if (electron__WEBPACK_IMPORTED_MODULE_0__.BrowserWindow.getAllWindows().length === 0) {
-      mainWindow = createWindow();
+      mainWindow = open_window('http://localhost:3001/main_window/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\main_window\\preload.cjs');
     }
   });
 });
@@ -31132,66 +31152,88 @@ electron__WEBPACK_IMPORTED_MODULE_0__.app.on('window-all-closed', () => {
   }
 });
 
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and import them here.
+
+// home
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("seeCilinders" , ()=>{
+  open_window('http://localhost:3001/cilinder_list/index.html' , 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\cilinder_list\\preload.cjs');
+});
+
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("openProducts" , ()=>{
+  open_window('http://localhost:3001/products/index.html' , 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\products\\preload.cjs');
+});
+
+// ---- ends home
+
+// products
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("createProudct" , async(e , args)=>{
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.createProudct(args);
+});
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readAllProducts" , async(e , args)=>{
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readAllProducts();
+});
+//---- ends prodcuts
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on('newCilinder', () => {
-  openNewCilinderWindow();
+  open_window('http://localhost:3001/new_cilinder/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\new_cilinder\\preload.cjs', { hideMenu: true });
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("openTypeCilinders" , ()=>{
-  openTypeCilindersWindow();
+  open_window('http://localhost:3001/type_cilinders/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\type_cilinders\\preload.cjs', { hideMenu: true });
+});
+
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("compromisSheet" , ()=>{
+  open_window('http://localhost:3001/compromis_sheet/index.html' , 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\compromis_sheet\\preload.cjs' )
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readAllCilinders" , async()=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readCilinders();
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readCilinders();
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readOnlyCilinder" , async(e , args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readOnlyCilinder( args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readOnlyCilinder( args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("corroborateCilinderWithPuppetter" , async(e , args)=>{
-  return await (0,_main_back_puppetter_scrappCilinder__WEBPACK_IMPORTED_MODULE_4__.scrappCilinder)(args);
+  return await (0,_main_back_puppetter_scrappCilinder__WEBPACK_IMPORTED_MODULE_6__.scrappCilinder)(args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readNewCilinder" , async(e ,args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readNewCilinder(args)
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readNewCilinder(args)
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("createValve" , async( e, args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.createValve(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.createValve(args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("updateValve" , async(e, args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.updateValve(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.updateValve(args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("updateCilinder" , async(e, args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.updateCilinder(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.updateCilinder(args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("createCilinder" , async(e , args)=>{
-  return _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.createCilinder(args);
+  return _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.createCilinder(args);
 })
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readValve" , async(e , args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readValve(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readValve(args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("createPendingCilinderPhoto" , async(e , args)=>{
-  return _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.createPendingCilinderPhoto(args);
+  return _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.createPendingCilinderPhoto(args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("getInsideid" , async()=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readInsideid();
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readInsideid();
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readOnlyCilinderPendingPhoto" , async(e , args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readOnlyCilinderPendingPhoto(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readOnlyCilinderPendingPhoto(args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readAllTypeCilinders" , async()=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readAllTypeCilinders();
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readAllTypeCilinders();
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("refreshCilinderList" , ()=>{
@@ -31201,107 +31243,73 @@ electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("refreshCilinderList" , ()=>{
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readOnlyTypeCilinder" , async(e , args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readOnlyTypeCilinder(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readOnlyTypeCilinder(args);
 })
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("updateTypeCilinder" , async(e , args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.updateTypeCilinder(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.updateTypeCilinder(args);
 })
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("delteCilinder" , async(e , args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.delteTypeCilinder(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.delteTypeCilinder(args);
 })
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("createTypeCilinder" , async(e , args)=>{
   console.log("entro en el main")
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.createTypeCilinder(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.createTypeCilinder(args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readCilinderData" , async(e , args)=>{
   console.log(args);
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readCilinderData(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readCilinderData(args);
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("printRoadMap" ,  ()=>{
-  openPrintRoadMapWindow();
+  open_window('http://localhost:3001/print_road_map/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_road_map\\preload.cjs', { hideMenu: true });
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("commitmentSheet" , ()=>{
-  openCommitmentSheet();
+  open_window('http://localhost:3001/print_commitment_sheet/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_commitment_sheet\\preload.cjs', { hideMenu: true });
 })
 
+
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readCilinderForCommitmentShet" , async(e , args)=>{
-  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_2__.answers.readCilinderForCommitmentShet(args);
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readCilinderForCommitmentShet(args);
 });
 
+// compromis shet
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("searchClient" , async(e , args)=>{
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.readClientForDni(args);
+});
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("corroborateDomainWithPuppeter" , async(e , args)=>{
+  return await (0,_main_back_puppetter_corroborateDomainWithPuppeter__WEBPACK_IMPORTED_MODULE_9__.corroborateDomainWithPuppeter)(args);
+});
 
+// print Wafer
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("printWafer" , (e , args)=>{
+  open_window('http://localhost:3001/print_wafer/index.html' , 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_wafer\\preload.cjs');
+});
 
-//private helpers
-function openNewCilinderWindow() {
-  const win = new electron__WEBPACK_IMPORTED_MODULE_0__.BrowserWindow({
+function open_window(url, preload, { hideMenu = false } = {}) {
+  const window = new electron__WEBPACK_IMPORTED_MODULE_0__.BrowserWindow({
     width: 1315,
     height: 700,
     webPreferences: {
-      preload: 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\new_cilinder\\preload.cjs',
+      preload,
       nodeIntegration: false,
       contextIsolation: true,
     },
   });
 
-  //win.setMenu(null);
-  win.loadURL('http://localhost:3001/new_cilinder/index.html');
-  //win.webContents.openDevTools();
-  return win;
-}
-
-function openTypeCilindersWindow() {
-  const win = new electron__WEBPACK_IMPORTED_MODULE_0__.BrowserWindow({
-    width: 1315,
-    height: 700,
-    webPreferences: {
-      preload: 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\type_cilinders\\preload.cjs',
-      nodeIntegration: false,
-      contextIsolation: true,
-    },
+  window.webContents.on('preload-error', (_event, preloadPath, error) => {
+    console.error(`Falló el preload (${preloadPath}):`, error);
   });
 
-  win.setMenu(null);
-  win.loadURL('http://localhost:3001/type_cilinders/index.html');
-  //win.webContents.openDevTools();
-  return win;
-}
+  if (hideMenu) {
+    window.setMenu(null);
+  }
 
-function openPrintRoadMapWindow() {
-  const win = new electron__WEBPACK_IMPORTED_MODULE_0__.BrowserWindow({
-    width: 1315,
-    height: 700,
-    webPreferences: {
-      preload: 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_road_map\\preload.cjs',
-      nodeIntegration: false,
-      contextIsolation: true,
-    },
-  });
-
-  win.setMenu(null);
-  win.loadURL('http://localhost:3001/print_road_map/index.html');
- // win.webContents.openDevTools();
-  return win;
-}
-
-function openCommitmentSheet(){
-  const win = new electron__WEBPACK_IMPORTED_MODULE_0__.BrowserWindow({
-    width: 1315,
-    height: 700,
-    webPreferences: {
-      preload: 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_commitment_sheet\\preload.cjs',
-      nodeIntegration: false,
-      contextIsolation: true,
-    },
-  });
-
-  win.setMenu(null);
-  win.loadURL('http://localhost:3001/print_commitment_sheet/index.html');
-  //win.webContents.openDevTools();
-  return win;
+  window.loadURL(url);
+  return window;
 }
 
 /***/ },
@@ -31517,7 +31525,6 @@ async function collectWebDataCilinder(page , lastElement , cilinderInfo) {
     // 3. Espera a que el DOM y los datos de la nueva ventana terminen de cargar
     //await newPage.waitForNavigation({ waitUntil: "networkidle2" }).catch(() => {});
 
-    console.log("espero que la pagina cargue")
     await newPage.waitForSelector("#tablacil .tablesaw-cell-content" , {visible: true, waitUntil: "networkidle2"});
 
 
@@ -31591,19 +31598,14 @@ async function collectWebDataCilinder(page , lastElement , cilinderInfo) {
 
         return dataContent;
     })
-
-    console.log("obtuvo la tabla de datos generales")
     
+    if(!cilinderInfo){
+        return JSON.stringify(dataContent);
+    }
     
     // obteine la ruta donde se guarda el pdf
     let path = await pathController(cilinderInfo);
-
-    console.log("arma el path");
-    console.log(path);
-
     let namePdf = path+`\\${cilinderInfo.omologation}-${cilinderInfo.serialnumber.replace(/\//g ,"-")}-PEC.PDF`;
-
-    console.log(namePdf);
 
     await newPage.pdf({
         path: namePdf,
@@ -31611,12 +31613,6 @@ async function collectWebDataCilinder(page , lastElement , cilinderInfo) {
         printBackground: true
     });
 
-    console.log("creo el documento pdf ")
-
-
-
-    console.log("debe retornar ");
-    console.log(JSON.stringify(dataContent))
     // retorna los datos en forma de string
     return JSON.stringify(dataContent);
 }
@@ -31657,6 +31653,54 @@ async function completeInputs(data , page) {
 module.exports = {
     completeInputs
 }
+
+/***/ },
+
+/***/ "./src/main/back/puppetter/corroborateDomainWithPuppeter.js"
+/*!******************************************************************!*\
+  !*** ./src/main/back/puppetter/corroborateDomainWithPuppeter.js ***!
+  \******************************************************************/
+(module, __unused_webpack_exports, __webpack_require__) {
+
+const { browserNavigator } = __webpack_require__(/*! ./browserNavigator */ "./src/main/back/puppetter/browserNavigator.js");
+const { collectWebDataCilinder } = __webpack_require__(/*! ./collectWebDataCilinder */ "./src/main/back/puppetter/collectWebDataCilinder.js");
+
+async function corroborateDomainWithPuppeter(args) {
+    const page = await browserNavigator("PEC" , args);
+
+    await page.waitForSelector("#tipo-consulta" , {visible : true , waitUntil: 'networkidle2'});
+
+    await page.evaluate((optionTextContent)=>{
+        const select = document.getElementById("tipo-consulta");
+        const options = select.querySelectorAll("option");
+        
+        const optionFiltered = Array.from(options).find(option => option.textContent.trim().toLocaleLowerCase() === optionTextContent);
+        if(optionFiltered){
+            select.value = optionFiltered.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+    } , "dominio");
+
+    await page.waitForSelector("#dominio" , {visible : true , waitUntil : 'networkidle2'});
+    await page.type("#dominio" , args.domain);
+
+    await page.click("#consulta-op");
+
+    // show operations 
+    await page.waitForSelector("#detalle-operacion" , {visible : true  , waitUntil : "networkidle2"});
+
+    // click last operation 
+    const buttons = await page.$$("#detalle-operacion .text-primary");
+    if(!buttons.length ) return [];
+
+    const lastRegister = await buttons[buttons.length-1];
+    const scrappingData = await collectWebDataCilinder(page,lastRegister , null);
+    
+    return scrappingData;
+}
+
+module.exports = { corroborateDomainWithPuppeter }
 
 /***/ },
 
@@ -32210,11 +32254,21 @@ async function mainDb(){
     );
     `;
 
+    const createProducts = `
+    CREATE TABLE IF NOT EXISTS "products" (
+    "id" INTEGER,
+    "name" TEXT,
+    "stok" INTEGER,
+    "value" INTEGER,
+    PRIMARY KEY("id" AUTOINCREMENT)
+    );
+    `;
 
     await runAnswer(createTable);
     await runAnswer(createTypeCilinders);
     await runAnswer(valvesSaved);
     await runAnswer(createPendingCilinderPhoto);   
+    await runAnswer(createProducts);
 
     } catch (error) {
         console.error(error);
@@ -32222,7 +32276,14 @@ async function mainDb(){
 }
 
 const answers  = {
-    
+    createProudct : async({name, stok , value})=>{
+        try {
+            await runAnswer(`INSERT INTO products (name, stok , value )VALUES('${name}' , '${stok}' , '${value}')`);
+            return {status : true}
+        } catch (error) {
+            badResponse(error , "Debido a un error inesperado no se pudo guardar el producto");
+        }
+    },
     createValve : async ({keys , values })=>{
         try {
             await runAnswer(`INSERT INTO valvesSaved (${keys.join(",")})VALUES(${values.join(",")})`);
@@ -32256,6 +32317,36 @@ const answers  = {
     createPendingCilinderPhoto : ({keys,vals})=>{
         const joinKeys = keys.join(",") , joinValues = vals.join(",");
         return runAnswer(`INSERT INTO pendingCilindersPhoto (${joinKeys})VALUES(${joinValues})`);
+    },
+    readAllProducts : async()=>{
+        try {
+            const products = await allAnsWer(`SELECT * FROM products WHERE 1 ORDER BY id DESC`);
+            return succesResponse(products);
+        } catch (error) {
+            return badResponse(error , "No se pudieron obtener los productos");
+        }
+    },
+    readClientForDni : async(args)=>{
+        try {
+            const client = await allAnsWer(`
+            SELECT 
+            country,
+            cp,
+            direccion,
+            (idtype) AS typeDni,
+            domain,
+            provincia,
+            nameandsurname,
+            workshopcode 
+
+            FROM cilindersaved WHERE dni='${args}' ORDER BY id DESC LIMIT 1
+            `);            
+
+            return succesResponse(client);
+        } catch (error) {
+           return badResponse(error , "No se pudieron obtener los datos del cliente");
+        }
+
     },
     readNewCilinder : (args)=>{
         return allAnsWer(`SELECT 
@@ -32475,6 +32566,16 @@ const answers  = {
     delteTypeCilinder : (args)=>{
         return runAnswer(`DELETE FROM typecilinders  WHERE id='${args}' `);
     }
+}
+
+// private helpers
+function badResponse (error , message ){
+    console.error(error);
+    return {status : false , message : message}
+}
+
+function succesResponse(args){
+    return {status : true , response : args?? null}
 }
 
 module.exports = { mainDb , answers }

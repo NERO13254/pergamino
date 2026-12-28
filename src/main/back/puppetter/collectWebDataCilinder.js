@@ -17,7 +17,6 @@ async function collectWebDataCilinder(page , lastElement , cilinderInfo) {
     // 3. Espera a que el DOM y los datos de la nueva ventana terminen de cargar
     //await newPage.waitForNavigation({ waitUntil: "networkidle2" }).catch(() => {});
 
-    console.log("espero que la pagina cargue")
     await newPage.waitForSelector("#tablacil .tablesaw-cell-content" , {visible: true, waitUntil: "networkidle2"});
 
 
@@ -91,19 +90,14 @@ async function collectWebDataCilinder(page , lastElement , cilinderInfo) {
 
         return dataContent;
     })
-
-    console.log("obtuvo la tabla de datos generales")
     
+    if(!cilinderInfo){
+        return JSON.stringify(dataContent);
+    }
     
     // obteine la ruta donde se guarda el pdf
     let path = await pathController(cilinderInfo);
-
-    console.log("arma el path");
-    console.log(path);
-
     let namePdf = path+`\\${cilinderInfo.omologation}-${cilinderInfo.serialnumber.replace(/\//g ,"-")}-PEC.PDF`;
-
-    console.log(namePdf);
 
     await newPage.pdf({
         path: namePdf,
@@ -111,12 +105,6 @@ async function collectWebDataCilinder(page , lastElement , cilinderInfo) {
         printBackground: true
     });
 
-    console.log("creo el documento pdf ")
-
-
-
-    console.log("debe retornar ");
-    console.log(JSON.stringify(dataContent))
     // retorna los datos en forma de string
     return JSON.stringify(dataContent);
 }

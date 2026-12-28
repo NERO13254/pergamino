@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOJA DE RUTA</title>
+</head>
+<body>  
+    <div id="backBtn"></div>
+    <div id="reportStatus"></div>
+    
+    <div class="containerAll">
+
+        <div class="printContent">
+            <button id="printButton">Imprimir</button>
+        </div>
+
+        <!-- contenedor de las fechas (habilitacion vencimiento) numeros de oblea (anterior ,  nueva) y codigos (pec , taller) -->
+        <div class="headerContent">
+            <div class="leftContentHeader1">
+
+                <div class="containerInputs">
+                    <div class="sectionContent">
+                        <label for="companyName">Razon social</label>
+                        <input type="text" class="dataInput" id="companyName">
+                    </div>
+
+                    <div class="sectionContent">
+                        <label for="direccion">Dirección</label>
+                        <input type='text' class="dataInput" id="direction">
+                    </div>
+
+                    <div class="sectionContent">
+                        <label for="companyCuit">Cuit</label>
+                        <input type="text" class="dataInput" id="companyCuit">
+                    </div>
+
+
+                    <!-- RR data -->
+                    <div class="sectionContent">
+                        <label for="RRname">Responsable Técnico </label>
+                        <input type="text" class="dataInput" id="RRname" >
+                    </div>
+                    <div class="sectionContent">
+                        <label for="RRenrollment">Matricula</label>
+                        <input type="text" class="dataInput" id="RRenrollment">
+                    </div>
+                </div>
+
+                <div class="containerInputs">
+                    <label for="rt">Responsable Tecnico</label>
+                    <input type="text" id="rt" name="rt" class="dataInput">
+
+                    <label for="rtMarticle">Matricula</label>
+                    <input type="text" id="rtMarticle" name="rtMarticle" class="dataInput">
+                </div>
+            </div>
+            <!-- el header se divide en 2 -->
+            <div class="rigthContentHeader1">
+                <!-- fechas de habilitacion y renovacion -->
+                <div class="dateContent">
+                    <div class="dateInfoContent">
+                        <label for="dateNow">Habilitación</label>
+                        <input type="text" id="chekeddate" class="dataInput">
+                    </div>
+
+                    <div class="dateInfoContent">
+                        <label for="finishDate">Vencimiento</label>
+                        <input type="text" name="finishDate" id="finishDate">
+                    </div>
+                </div>
+
+                <!-- inputs de numeros de obleas -->
+                <div class="obleaContent">
+                    <div class="dateInfoContent" name='txtUser'> 
+                        <label for="wafer">Anterior</label>
+                        <input type="text" name="oldOblea" id="oldOblea" class="dataInput">
+                    </div>
+                    <!-- inputs que contienen la oblea anterior y la nueva -->
+                    <div class="dateInfoContent" name='txtUser'>
+                        <label for="newWafer">Nueva</label>
+                        <input type="text" name="newOblea" id="newOblea" class="waferData">
+                    </div>
+                </div>
+                <!-- inputs de Cod.Pec y Cod. taller -->
+                <div class="dowInputs">
+                    <!-- codigo pec -->
+                    <div class="inputDownContent">
+                        <label for="pec">Codigo PEC</label>
+                        <input type="text" id="pec" class="dataInput" value="">
+                    </div>
+                        <!-- codigo taller -->
+                    <div class="inputDownContent">
+                        <label for="workshopcode">Codigo Taller</label>
+                        <input type="text" id="workshopcode" class="dataInput">
+                    </div> 
+                </div>
+            </div>
+        </div>
+        <!-- contenedor de datos del vehiculo y tipo de operacion -->
+        <div class="row1">
+            <div class="carData">
+                <!-- marca modelo y año -->
+                <div class="contentDataCar">
+                    <!-- marca -->
+                    <div class="infoContent" name='txtUser'>
+                        <label for="brandCar">Marca</label>
+                        <input type="text" id="brandCar" class="waferData" name="brandCar">
+                        <div id="contentSearchSelectedBrands">
+                            <div id="inputContainerSearchContentBrand"></div>
+                            <div id="resultsOfTheSearchBrand"></div>
+                        </div>
+                    </div>
+                    <!-- modelo -->
+                    <div class="infoContent" name='txtUser'>
+                        <label for="modelCar">Modelo</label>
+                        <input type="text" id="modelCar" name="modelCar" class="waferData">
+                        <div id="contentSearchSelected">
+                            <div id="inputContainerSearchContentModel"></div>
+                            <div id="resultsOfTheSearchModel"></div>
+                            <button id="addNewCarToList">Añadir Modelo</button>
+                        </div>
+                    </div>
+                    <div class="infoContent" name="txtUser">
+                        <label for="yearCar">Año</label>
+                        <input type="text" id="yearCar" name="yearCar" class="waferData">
+                    </div>
+                    
+                    <!-- dominio -->
+                    <div class="infoContent">
+                        <label for="domain">Dominio</label>
+                        <input type="text" id="domain" name="domain" class="waferData">
+                    </div>
+
+                </div>
+
+                <!-- elementos select (inyeccion , vehiculo , y tipo de operacion) -->
+                <div class="contentDataCarCheked">
+                    <!-- inyeccion -->
+                    <div class="inyectionCase">
+                        <strong class="infoCheked">Inyección</strong>
+
+                        <select name="injection" id="injection">
+                            <option value="0" selected>Si</option>
+                            <option value="1">No</option>
+                        </select>
+                    </div>
+                    <!-- tipo de vehiculo -->
+                    <div class="typeVehicle">
+                        <strong class="infoCheked">Tipo de vehiculo</strong>
+                        <select name="typeVehicle" id="typeVehicle">
+                            <option value="1">Taxi</option>
+                            <option value="2">Pick-Up</option>
+                            <option value="3" selected>Part</option>
+                            <option value="4">Bus</option>
+                            <option value="5">Oficial</option>
+                            <option value="6">Otro</option>
+                        </select>
+                    </div>
+
+                    <!-- tipo de operacion -->
+                    <div class="contentOption">
+                        <strong>Tipo de operacion</strong>
+                        <select name="operationType" id="operationType">
+                            <option value="B">Baja</option>
+                            <option value="C">conversion</option>
+                            <option value="M">Modificacion</option>
+                            <option value="R" selected>Revision Anual</option>
+                            <option value="D">Desmontaje</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- contenedor de los datos del usuario -->
+        <div class="row2">
+            <!-- nombre , calle , n° , piso , cp -->
+            <div class="row2Top">
+                <!-- nombre y apellido -->
+                <div class="inputContentUser" name="txtUser">
+                    <strong class="dataClient">Nombre y Apellido</strong>
+                    <input type="text" id="nameandsurname" name="names" class="dataInput">
+                </div>
+                <!-- calle -->
+                <div class="inputContentUser" name="txtUser">
+                    <strong class="dataClient">Dirección</strong>
+                    <input type="text" id="direccion" name="direccion" class="dataInput">
+                </div>
+                <!-- CP -->
+                <div class="inputContentUser" name="txtUser" >
+                    <strong class="dataClient">CPA</strong>
+                    <input type="text" id="cp"name="cp" class="dataInput">
+                </div>
+            </div>
+            <!-- localidad provincia telefono  y dni -->
+            <div class="row2Bottom">
+                <!-- localidad -->
+                <div class="inputContentUser" name="txtUser" >
+                    <strong class="dataClient">Localidad</strong>
+                    <input type="text" id="country" name="location" class="dataInput">
+                </div>
+                <!-- Provincia -->
+                <div class="inputContentUser" name="txtUser">
+                    <strong class="dataClient">Provincia</strong>
+                    <input type="text" id="provincia" name="country" class="dataInput">
+                </div>
+                <!-- telefono -->
+                <div class="inputContentUser" name="txtUser">
+                    <strong class="dataClient">Telefono</strong>
+                    <input type="text" id="tel" value="1" class="waferData">
+                </div>
+                <!-- Tipo de Dni -->
+                <div class="inputContentUser" name="txtUser">
+                    <strong class="dataClient">Tipo(dni)</strong>
+                    <input type="text" id="typeDni" class="dataInput" value="DNI" name="typeDni">
+                </div>
+                <!-- DNI -->
+                <div class="inputContentUser" name="txtUser">
+                    <strong class="dataClient">N°Documento</strong>
+                    <input type="text" id="dniUser" class="dataInput" name="dni">
+                </div>
+            </div>
+        </div>
+        <!-- datos del regulador -->
+        <div class="row3">
+            <div class="regulatorData">
+                <div class="guideRegulator">
+                    <strong>REGULADOR</strong>
+                    <strong>Codigo</strong>
+                    <strong>N° Serie</strong>
+                    <strong>Operacion</strong>
+                </div>
+                
+                <!-- actual montaje desmontaje baja -->
+                <div class="inputsContent">
+                    <!-- actual -->
+                    <div class="regulatorInputContent">
+                        <strong class="dataClient">Actual</strong>
+                        <input type="text" name="code_A" id="reguatorCode" class="waferData">
+                        <input type="text" name="serial_A" id="serialNumberRegulator" class="waferData">
+                        <input type="text" name="typeOperation" id="typeOperationRegulator" class="waferData">
+                    </div>
+                    
+                    <div id="dinamicRegulators"></div>
+                    <button id="addRegulatorColumn">+</button>
+                </div>
+            </div>
+        </div>
+        <!-- datos de los cilindros -->
+        <div class="row4">         
+            <div class="cilindersData">
+                <div class="titleSection">
+                    <strong>CILINDROS</strong>
+                    <strong>VALVULA</strong>
+                    <button id="addRowCilinder">+</button>
+                </div>
+                
+                <div class="cilInfoContent">
+                    <div class="guideInfo">
+                        <strong class="dataClient">Codigo</strong>
+                        <strong class="dataClient">N°Serie</strong>
+                        <strong class="dataClient">VOL.</strong>
+
+                        <div class="chekedCil">
+                            <strong class="absoluteInput">Fabricado</strong>
+                            <strong class="dataClient">Mes</strong>
+                            <strong class="dataClient">Año</strong>
+                        </div>
+
+                        <div class="chekedCil">
+                            <strong class="absoluteInput">Revisado</strong>
+                            <strong class="dataClient">Mes</strong>
+                            <strong class="dataClient">Año</strong>
+                        </div>
+                        <strong class="dataClient">CRPC</strong>
+                        <strong class="dataClient">M/S D/B</strong>
+                        <!-- valuvla -->
+                        <strong class="dataClient">Código</strong>
+                        <strong class="dataClient">N° Serie</strong>
+                        <strong class="dataClient">M/S/D/B</strong>
+                    </div>
+                    <!-- codigo -->
+                    <div class="cilInfo">
+                        <div class="inputCilDataContent">
+                            <input type="text" name="cil0"  id="omologation0" class="dataInput">
+                            <input type="text" name="cil0" id="serialnumber0" class="dataInput">
+
+
+                            <input type="text" name="cil0" id="capacity0" class="waferData">
+
+                            <input type="text" name="cil0" id="dateFabMonth0" class="dataInput">
+                            <input type="text" name="cil0" id="dateFabYear0" class="dataInput">
+                            <input type="text" name="cil0" id="chekeddateMonth0" class="dataInput">
+                            <input type="text" name="cil0" id="chekeddateYear0" class="dataInput">
+                            <input type="text" name="cil0" id="crpc0" class="dataInput">
+                            <input type="text" name="cil0" id="typeOperationCil0" class="waferData">
+                            <div class="valveContent">
+                                <input type="text" name="codeValve" id="codeValve0" class="waferData">
+                                <input type="text" name="serialValve" id="serialValve0" class="waferData">
+                                <input type="text" name="typeOperation" id="typeOperationValve0" class="waferData">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cilInfo">
+                        <div class="inputCilDataContent">
+                            <input type="text" name="cil1" id="omologation1" class="dataInput">
+                            <input type="text" name="cil1" id="serialnumber1" class="dataInput">
+
+
+                            <input type="text" name="cil1" id="capacity1" class="waferData">
+
+                            <input type="text" name="cil1" id="dateFabMonth1" class="dataInput">
+                            <input type="text" name="cil1" id="dateFabYear1" class="dataInput">
+                            <input type="text" name="cil1" id="chekeddateMonth1" class="dataInput">
+                            <input type="text" name="cil1" id="chekeddateYear1" class="dataInput">
+                            <input type="text" name="cil1" id="crpc1" class="dataInput">
+                            <input type="text" name="cil1" id="typeOperationCil1" class="waferData">
+                            <div class="valveContent">
+                                <input type="text" name="codeValve" id="codeValve1" class="waferData">
+                                <input type="text" name="serialValve" id="serialValve1" class="waferData">
+                                <input type="text" name="typeOperation" id="typeOperationValve1" class="waferData">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cilInfo">
+                        <div class="inputCilDataContent">
+                            <input type="text" name="cil2" id="omologation2" class="dataInput">
+                            <input type="text" name="cil2" id="serialnumber2" class="dataInput">
+                            <input type="text" name="cil2" id="capacity2" class="waferData">
+                            <input type="text" name="cil2" id="dateFabMonth2" class="dataInput">
+                            <input type="text" name="cil2" id="dateFabYear2" class="dataInput">
+                            <input type="text" name="cil2" id="chekeddateMonth2" class="dataInput">
+                            <input type="text" name="cil2" id="chekeddateYear2" class="dataInput">
+                            <input type="text" name="cil2" id="crpc2" class="dataInput">
+                            <input type="text" name="cil2" id="typeOperationCil2" class="waferData">
+                            
+                            <div class="valveContent">
+                                <input type="text" name="codeValve" id="codeValve2" class="waferData">
+                                <input type="text" name="serialValve" id="serialValve2" class="waferData">
+                                <input type="text" name="typeOperation" id="typeOperationValve2" class="waferData">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cilInfo">
+                        <div class="inputCilDataContent">
+                            <input type="text" name="cil3" id="omologation3" class="dataInput">
+                            <input type="text" name="cil3" id="serialnumber3" class="dataInput">
+                            
+                            <input type="text" name="cil3" id="capacity3" class="waferData">
+
+
+                            <input type="text" name="cil3" id="dateFabMonth3" class="dataInput">
+                            <input type="text" name="cil3" id="dateFabYear3" class="dataInput">
+                            <input type="text" name="cil3" id="chekeddateMonth3" class="dataInput">
+                            <input type="text" name="cil3" id="chekeddateYear3" class="dataInput">
+                            <input type="text" name="cil3" id="crpc3" class="dataInput">
+                            <input type="text" name="cil3" id="typeOperationCil3" class="waferData">
+                            
+                            <div class="valveContent">
+                                <input type="text" name="codeValve"  id="codeValve3" class="waferData">
+                                <input type="text" name="serialValve" id="serialValve3" class="waferData">
+                                <input type="text" name="typeOperation" id="typeOperationValve3" class="waferData">
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div id="dinamycCilinders"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- observaciones -->
+        <div class="row6">
+            <strong>Observaciones:</strong>
+            <textarea name="obs" id="obs"></textarea>
+        </div>
+    </div>
+</body>
+</html>

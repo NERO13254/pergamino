@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de productos</title>
+<script defer src="/products/index.js"></script></head>
+<body>
+    <div id="reportStatus"></div>
+    
+    <div class="containerAll">
+
+        <form class="newProductController show" id="newProductController">
+            <label for="name">Nombre</label>
+            <input type="text" name="name" placeholder="Valvula salustri GP18 . . .">
+
+            <label for="stok">Stok / Cantidad (en unidades)</label>
+            <input type="number" name="stok" placeholder="5 . . .">
+
+            <label for="value">Precio de venta redondeado (puntos y comas no se tienen en cuenta)</label>
+            <input type="number" name="value" placeholder="65.000 . . .">
+
+            <button type="button" id="closeNewProductController">Cancelar</button>
+            <button type="submit">Crear</button>
+        </form>
+
+        <div class="searcher">
+            <input type="text" id="searchProduct" placeholder="Buscar . . .">
+            <button id="newProduct">+ Nuevo</button>
+        </div>
+        
+        <!-- aca se cargan los productos -->
+        <div class="guide">
+            <strong>Nombre</strong>
+            <strong>Cantidad</strong>
+            <strong>Valor</strong>
+        </div>
+
+        <div class="productList" id="productList">
+            <div id="resultOfSearch"></div>
+            <div id="defaultProducts"></div>
+        </div>
+    </div>
+</body>
+</html>

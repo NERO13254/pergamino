@@ -143,11 +143,21 @@ async function mainDb(){
     );
     `;
 
+    const createProducts = `
+    CREATE TABLE IF NOT EXISTS "products" (
+    "id" INTEGER,
+    "name" TEXT,
+    "stok" INTEGER,
+    "value" INTEGER,
+    PRIMARY KEY("id" AUTOINCREMENT)
+    );
+    `;
 
     await runAnswer(createTable);
     await runAnswer(createTypeCilinders);
     await runAnswer(valvesSaved);
     await runAnswer(createPendingCilinderPhoto);   
+    await runAnswer(createProducts);
 
     } catch (error) {
         console.error(error);
@@ -155,7 +165,14 @@ async function mainDb(){
 }
 
 const answers  = {
-    
+    createProudct : async({name, stok , value})=>{
+        try {
+            await runAnswer(`INSERT INTO products (name, stok , value )VALUES('${name}' , '${stok}' , '${value}')`);
+            return {status : true}
+        } catch (error) {
+            badResponse(error , "Debido a un error inesperado no se pudo guardar el producto");
+        }
+    },
     createValve : async ({keys , values })=>{
         try {
             await runAnswer(`INSERT INTO valvesSaved (${keys.join(",")})VALUES(${values.join(",")})`);
@@ -189,6 +206,36 @@ const answers  = {
     createPendingCilinderPhoto : ({keys,vals})=>{
         const joinKeys = keys.join(",") , joinValues = vals.join(",");
         return runAnswer(`INSERT INTO pendingCilindersPhoto (${joinKeys})VALUES(${joinValues})`);
+    },
+    readAllProducts : async()=>{
+        try {
+            const products = await allAnsWer(`SELECT * FROM products WHERE 1 ORDER BY id DESC`);
+            return succesResponse(products);
+        } catch (error) {
+            return badResponse(error , "No se pudieron obtener los productos");
+        }
+    },
+    readClientForDni : async(args)=>{
+        try {
+            const client = await allAnsWer(`
+            SELECT 
+            country,
+            cp,
+            direccion,
+            (idtype) AS typeDni,
+            domain,
+            provincia,
+            nameandsurname,
+            workshopcode 
+
+            FROM cilindersaved WHERE dni='${args}' ORDER BY id DESC LIMIT 1
+            `);            
+
+            return succesResponse(client);
+        } catch (error) {
+           return badResponse(error , "No se pudieron obtener los datos del cliente");
+        }
+
     },
     readNewCilinder : (args)=>{
         return allAnsWer(`SELECT 
@@ -408,6 +455,16 @@ const answers  = {
     delteTypeCilinder : (args)=>{
         return runAnswer(`DELETE FROM typecilinders  WHERE id='${args}' `);
     }
+}
+
+// private helpers
+function badResponse (error , message ){
+    console.error(error);
+    return {status : false , message : message}
+}
+
+function succesResponse(args){
+    return {status : true , response : args?? null}
 }
 
 module.exports = { mainDb , answers }

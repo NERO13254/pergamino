@@ -1,6 +1,11 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('pergamino', {
+
+  // home renders
+  seeCilinders : ()=> ipcRenderer.send('seeCilinders'),
+
+  
   readCilinders: () => ipcRenderer.invoke('readAllCilinders'),
   readOnlyCilinder : (args)=> ipcRenderer.invoke("readOnlyCilinder" , args),
   newCilinder: () => ipcRenderer.send("newCilinder"),
@@ -31,7 +36,21 @@ contextBridge.exposeInMainWorld('pergamino', {
   commitmentSheet : ()=> ipcRenderer.send("commitmentSheet"),
 
   // commitmet sheet 
-  readCilinderForCommitmentShet: (args) => ipcRenderer.invoke("readCilinderForCommitmentShet", args)
+  readCilinderForCommitmentShet: (args) => ipcRenderer.invoke("readCilinderForCommitmentShet", args),
+  
+  // compromiss sheet 
+  compromisSheet : ()=> ipcRenderer.send("compromisSheet"),
+  searchClient : (args)=> ipcRenderer.invoke("searchClient" , args),
+  corroborateDomainWithPuppeter : (args)=>  ipcRenderer.invoke("corroborateDomainWithPuppeter" , args),
+  /*print Wafer*/ printWafer : (args)=> ipcRenderer.send("printWafer" , args),
+  readTextFile : (filePath)=> ipcRenderer.invoke("readTextFile" , filePath),
+  saveUbication : (filePath, ubications)=> ipcRenderer.invoke("saveUbication" , { filePath, ubications }),
+
+  // products
+  openProducts : ()=> ipcRenderer.send("openProducts"),
+  createProudct: (args)=> ipcRenderer.invoke("createProudct" , args),
+  readAllProducts : (args)=> ipcRenderer.invoke("readAllProducts")
+  
 });
 
 

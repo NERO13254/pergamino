@@ -17,8 +17,8 @@
   "main": ".webpack/main/index.cjs",
   "scripts": {
     "start": "electron-forge start",
-    "package": "electron-forge package",
-    "make": "electron-forge make",
+    "package": "electron-forge package --arch=ia32",
+    "make": "electron-forge make --arch=ia32",
     "release": "electron-forge release --arch=ia32",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt --write"

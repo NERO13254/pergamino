@@ -1,0 +1,23 @@
+.containerAll{
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    height: 94vh;
+    box-sizing: border-box;
+    padding: 3%;
+}
+.buttonController{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-around;
+    border-right: 1px solid #ccc;
+}
+.buttonController button{
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    width: 62%;
+    text-align: start;
+    padding: 9% 0;
+    cursor: pointer;
+}
