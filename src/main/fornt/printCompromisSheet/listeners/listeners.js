@@ -1,10 +1,9 @@
 const { shortAlert } = require("../../../utilities/shortAlert");
 const { collectDomDataForDb } = require("../collectors/collectDataFromDb");
 const { addColumnCilinder } = require("../printers/addColumnCilinder");
-const { addColumnRegulator } = require("../printers/addColumnRegulator");
+
 const { insertInputData } = require("../printers/insertInputData");
 const { removeColumnCilinders } = require("../printers/removeColumnCilinders");
-const { removeColumnRegulator } = require("../printers/removeColumnRegulator");
 const { scrappingDomain } = require("../printers/scrappingDomain");
 
 function listeners(uiElements){
@@ -32,13 +31,6 @@ function listeners(uiElements){
         await scrappingDomain(e , uiElements)
     });
 
-    // press click on "+" in Regulator
-    uiElements.addRegulatorColumn.addEventListener("click" , ()=>addColumnRegulator(uiElements))
-    
-    // press click on "x" in Regulator
-    uiElements.regulatorContent.addEventListener("click" , (e)=>{
-        removeColumnRegulator(e);
-    });
 
     // press click on "+" in Cilinders
     uiElements.addRowCilinder.addEventListener("click" , ()=>addColumnCilinder(uiElements))
@@ -48,7 +40,9 @@ function listeners(uiElements){
         removeColumnCilinders(e);
     });
 
-
+    document.getElementById("printSheet").addEventListener("click" , ()=>{
+        window.print();
+    });
     
     // press print 
     document.getElementById("printButton").addEventListener("click" , ()=>{

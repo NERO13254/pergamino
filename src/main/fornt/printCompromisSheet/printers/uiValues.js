@@ -2,7 +2,6 @@ function uiValues(){
     
     const values = [
         {value : "addRowCilinder" , selector : "id" , name : "addRowCilinder"},
-        {value : "addRegulatorColumn" , selector : "id" , name : "addRegulatorColumn"},
         {value : "domain" , selector : "id" , name : "domain"},
         {value : "reportStatus" , selector : "id" , name : "statusDiv"},
         {value : ".containerAll input[type='text']" , selector : "selectorAll" , name : "getAllInputs"},
@@ -19,7 +18,6 @@ function uiValues(){
         {value : "#operationType option" , selector : "selectorAll" , name : "typeOperationGeneral"},
         {value : "injection" , selector : "id" , name : "injectionOptions"},
         {value : ".regulatorInputContent" , selector:"selector" , name : "regulatorInputContent"},
-        {value : "dinamicRegulators" , selector:"id" , name : "dinamicRegulators"},
         {value : ".inputsContent" , selector : "selector" , name : "regulatorContent"},
         {value : ".cilInfo" , selector: "selector" , name : "referenceCilinder"},
         {value : "dinamycCilinders" , selector: "id" , name : "dinamycCilinders"},
@@ -33,7 +31,8 @@ function uiValues(){
         {value : "workshopcode" , selector : "id", name : "workshopcode"},
         {value : "chekeddate" , selector: "id" , name : "chekeddate"},
         {value : "finishDate" , selector : "id" , name : "finishDate"},
-        {value : ".inputCilDataContent" , selector : "selectorAll" , name : "allPuts"} 
+        {value : ".inputCilDataContent" , selector : "selectorAll" , name : "allPuts"},
+        {value : "logo" ,selector : "id" , name : "logo"}
     ]
     const processedElements = processData(values);
     if(!processedElements.status) return processedElements;

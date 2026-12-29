@@ -12,7 +12,8 @@
     <div class="containerAll">
 
         <div class="printContent">
-            <button id="printButton">Imprimir</button>
+            <button id="printSheet">Imprimir</button>
+            <button id="printButton">siguiente</button>
         </div>
 
         <!-- contenedor de las fechas (habilitacion vencimiento) numeros de oblea (anterior ,  nueva) y codigos (pec , taller) -->
@@ -20,6 +21,20 @@
             <div class="leftContentHeader1">
 
                 <div class="containerInputs">
+
+                    <div class="topHeader">
+                        <img src="" alt="logo" id="logo">
+
+                        <div class="infoContent">
+                            <strong>3 de noviembre 970</strong>
+                            <strong>Pergamino - Prov. de Bs.As</strong>
+                            <strong>Tel.:2477-410724</strong>
+                            <strong>Representante Técnico:</strong>
+                            <strong>ing: Manuel Castro</strong>
+                            <strong>Mat. Insc N°58491</strong>
+                        </div>
+                    </div>
+
                     <div class="sectionContent">
                         <label for="companyName">Razon social</label>
                         <input type="text" class="dataInput" id="companyName">
@@ -30,30 +45,14 @@
                         <input type='text' class="dataInput" id="direction">
                     </div>
 
-                    <div class="sectionContent">
-                        <label for="companyCuit">Cuit</label>
-                        <input type="text" class="dataInput" id="companyCuit">
-                    </div>
-
-
                     <!-- RR data -->
                     <div class="sectionContent">
-                        <label for="RRname">Responsable Técnico </label>
+                        <label for="RRname">CUIT del TDM </label>
                         <input type="text" class="dataInput" id="RRname" >
                     </div>
-                    <div class="sectionContent">
-                        <label for="RRenrollment">Matricula</label>
-                        <input type="text" class="dataInput" id="RRenrollment">
-                    </div>
+
                 </div>
 
-                <div class="containerInputs">
-                    <label for="rt">Responsable Tecnico</label>
-                    <input type="text" id="rt" name="rt" class="dataInput">
-
-                    <label for="rtMarticle">Matricula</label>
-                    <input type="text" id="rtMarticle" name="rtMarticle" class="dataInput">
-                </div>
             </div>
             <!-- el header se divide en 2 -->
             <div class="rigthContentHeader1">
@@ -241,9 +240,19 @@
                         <input type="text" name="serial_A" id="serialNumberRegulator" class="waferData">
                         <input type="text" name="typeOperation" id="typeOperationRegulator" class="waferData">
                     </div>
-                    
-                    <div id="dinamicRegulators"></div>
-                    <button id="addRegulatorColumn">+</button>
+                    <div class="regulatorInputContent">
+                        <strong class="dataClient">Desmontaje</strong>
+                        <input type="text" name="code_D" id="reguatorCode_D" class="waferData">
+                        <input type="text" name="serial_D" id="serialNumberRegulator_D" class="waferData">
+                        <input type="text" name="typeOperation_D" id="typeOperationRegulator_D" class="waferData">
+                    </div>                    
+                    <div class="regulatorInputContent">
+                        <strong class="dataClient">Baja</strong>
+                        <input type="text" name="code_B" id="reguatorCode_B" class="waferData">
+                        <input type="text" name="serial_B" id="serialNumberRegulator_B" class="waferData">
+                        <input type="text" name="typeOperation_B" id="typeOperationRegulator_B" class="waferData">
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -375,6 +384,39 @@
         <div class="row6">
             <strong>Observaciones:</strong>
             <textarea name="obs" id="obs"></textarea>
+        </div>
+
+        <div class="firmContent">
+            <div class="firm">
+                <div class="textContent">
+                    <p>Taller De Montaje:</p>
+                    <strong>Certifico haber efectuado la operación indicada en esta Ficha Técnica de acuerdo con el procedimiento y capacitacion recibida del PEC habilitante, sobre la base de la normativa vigente.</strong>
+                </div>
+
+                <div class="firmContentDta">
+                    <strong>Firma aclaración y N° de Matricula del Representante Tecnico del taller</strong>
+                </div>
+            </div>
+
+            <div class="firm">
+                <div class="textContent">
+                    <strong>El Taller de Montaje deberá Instalar una etiqueta de identificación externa siempre que ocurra una revisión anual o cuando se desarrolle cualquier tipo de operación que implique la instalación de una nueva oblea de habilitación o que la etiqueta extema se encontrase deteriorada, SIENDO EL USUARIO CIVIL Y PENALMENTE RESPONSABLE DE LA ELIMINACIÓN DE DICHA ETIQUETA. Tomo conocimiento del vencimiento de la habilitación del equipo para GNC y certifico haber recibido un ejemplar de/las "Manual de instruccion para el uso del equipo para GNC" / "Recomendaciones de seguridad para el uso de vehículos propulsados con GNC" (Tachas lo que no corresponda)</strong>
+                </div>
+
+                <div class="firmContentDta">
+                    <strong>Firma aclaración y N° de documento del propietario</strong>
+                </div>
+            </div>
+
+            <div class="firm">
+                <div class="textContent">
+                    <strong>CERTIFICO la autenticidad de datos, y que la operación indicada en esta Ficha Técnica se efectuó conforme a la normativa vigente del ENARGAS.</strong>
+                </div>
+
+                <div class="firmContentDta">
+                    <strong>Firma, aclaración y N° de Matrícula del Representante Técnico del PEC</strong>
+                </div>
+            </div>        
         </div>
     </div>
 </body>
