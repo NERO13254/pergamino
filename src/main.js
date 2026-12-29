@@ -117,11 +117,11 @@ ipcMain.handle("readAllProducts" , async(e , args)=>{
 //---- ends prodcuts
 
 ipcMain.on('newCilinder', () => {
-  open_window(NEW_CILINDER_WEBPACK_ENTRY, NEW_CILINDER_PRELOAD_WEBPACK_ENTRY, { hideMenu: true });
+  open_window(NEW_CILINDER_WEBPACK_ENTRY, NEW_CILINDER_PRELOAD_WEBPACK_ENTRY);
 });
 
 ipcMain.on("openTypeCilinders" , ()=>{
-  open_window(TYPE_CILINDERS_WEBPACK_ENTRY, TYPE_CILINDERS_PRELOAD_WEBPACK_ENTRY, { hideMenu: true });
+  open_window(TYPE_CILINDERS_WEBPACK_ENTRY, TYPE_CILINDERS_PRELOAD_WEBPACK_ENTRY);
 });
 
 ipcMain.on("compromisSheet" , ()=>{
@@ -207,11 +207,11 @@ ipcMain.handle("readCilinderData" , async(e , args)=>{
 });
 
 ipcMain.on("printRoadMap" ,  ()=>{
-  open_window(PRINT_ROAD_MAP_WEBPACK_ENTRY, PRINT_ROAD_MAP_PRELOAD_WEBPACK_ENTRY, { hideMenu: true });
+  open_window(PRINT_ROAD_MAP_WEBPACK_ENTRY, PRINT_ROAD_MAP_PRELOAD_WEBPACK_ENTRY);
 });
 
 ipcMain.on("commitmentSheet" , ()=>{
-  open_window(PRINT_COMMITMENT_SHEET_WEBPACK_ENTRY, PRINT_COMMITMENT_SHEET_PRELOAD_WEBPACK_ENTRY, { hideMenu: true });
+  open_window(PRINT_COMMITMENT_SHEET_WEBPACK_ENTRY, PRINT_COMMITMENT_SHEET_PRELOAD_WEBPACK_ENTRY);
 })
 
 
@@ -232,7 +232,7 @@ ipcMain.on("printWafer" , (e , args)=>{
   open_window(PRINT_WAFER_WEBPACK_ENTRY , PRINT_WAFER_PRELOAD_WEBPACK_ENTRY);
 });
 
-function open_window(url, preload, { hideMenu = false } = {}) {
+function open_window(url, preload) {
   const window = new BrowserWindow({
     width: 1315,
     height: 700,
@@ -247,10 +247,7 @@ function open_window(url, preload, { hideMenu = false } = {}) {
     console.error(`Falló el preload (${preloadPath}):`, error);
   });
 
-  if (hideMenu) {
-    window.setMenu(null);
-  }
-
+  
   window.loadURL(url);
   return window;
 }

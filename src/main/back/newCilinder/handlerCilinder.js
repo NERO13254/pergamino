@@ -12,7 +12,7 @@ async function handlerCilinder(e , {elements  , insertData}) {
     }
 
     // crea valores random en base a los datos recolectados
-    const randomValues = generateRandomValues(newCilinder.response.thikness , newCilinder.response.diametronominal);
+    const randomValues = generateRandomValues(newCilinder.response[0]);
     insertData({...randomValues , ...newCilinder.response[0]});
 }
 

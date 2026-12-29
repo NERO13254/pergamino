@@ -31174,11 +31174,11 @@ electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readAllProducts" , async(e
 //---- ends prodcuts
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on('newCilinder', () => {
-  open_window('http://localhost:3001/new_cilinder/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\new_cilinder\\preload.cjs', { hideMenu: true });
+  open_window('http://localhost:3001/new_cilinder/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\new_cilinder\\preload.cjs');
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("openTypeCilinders" , ()=>{
-  open_window('http://localhost:3001/type_cilinders/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\type_cilinders\\preload.cjs', { hideMenu: true });
+  open_window('http://localhost:3001/type_cilinders/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\type_cilinders\\preload.cjs');
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("compromisSheet" , ()=>{
@@ -31264,11 +31264,11 @@ electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("readCilinderData" , async(
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("printRoadMap" ,  ()=>{
-  open_window('http://localhost:3001/print_road_map/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_road_map\\preload.cjs', { hideMenu: true });
+  open_window('http://localhost:3001/print_road_map/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_road_map\\preload.cjs');
 });
 
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("commitmentSheet" , ()=>{
-  open_window('http://localhost:3001/print_commitment_sheet/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_commitment_sheet\\preload.cjs', { hideMenu: true });
+  open_window('http://localhost:3001/print_commitment_sheet/index.html', 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_commitment_sheet\\preload.cjs');
 })
 
 
@@ -31289,7 +31289,7 @@ electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("printWafer" , (e , args)=>{
   open_window('http://localhost:3001/print_wafer/index.html' , 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_wafer\\preload.cjs');
 });
 
-function open_window(url, preload, { hideMenu = false } = {}) {
+function open_window(url, preload) {
   const window = new electron__WEBPACK_IMPORTED_MODULE_0__.BrowserWindow({
     width: 1315,
     height: 700,
@@ -31304,10 +31304,7 @@ function open_window(url, preload, { hideMenu = false } = {}) {
     console.error(`Falló el preload (${preloadPath}):`, error);
   });
 
-  if (hideMenu) {
-    window.setMenu(null);
-  }
-
+  
   window.loadURL(url);
   return window;
 }

@@ -1,4 +1,9 @@
-function generateRandomValues(thiknessValue , diammeterValue) {
+function generateRandomValues(obj) {
+
+    console.log(obj);
+
+    const thiknessValue = obj.thikness;
+    const diammeterValue = obj.diametronominal;
 
     console.log(thiknessValue);
     console.log(diammeterValue);
