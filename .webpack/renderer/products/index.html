@@ -9,7 +9,7 @@
     <div id="reportStatus"></div>
     
     <div class="containerAll">
-
+        <!-- seccion para crear producto -->
         <form class="newProductController show" id="newProductController">
             <label for="name">Nombre</label>
             <input type="text" name="name" placeholder="Valvula salustri GP18 . . .">
@@ -22,6 +22,21 @@
 
             <button type="button" id="closeNewProductController">Cancelar</button>
             <button type="submit">Crear</button>
+        </form>
+
+        <!-- seccion para  modificar producto-->
+        <form class="modifyProduct show" id="modifyProduct">
+            <label for="name">Nombre</label>
+            <input type="text" name="name" placeholder="Valvula salustri GP18 . . .">
+
+            <label for="stok">Stok / Cantidad (en unidades)</label>
+            <input type="number" name="stok" placeholder="5 . . .">
+
+            <label for="value">Precio de venta redondeado (puntos y comas no se tienen en cuenta)</label>
+            <input type="number" name="value" placeholder="65.000 . . .">
+
+            <button type="button" id="closeModifyProductController">Cancelar</button>
+            <button type="submit">Actualizar</button>            
         </form>
 
         <div class="searcher">

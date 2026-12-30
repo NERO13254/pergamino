@@ -6,9 +6,8 @@ import { printProducts } from './products/printers/printProducts';
 window.onload = async()=>{
     const uiElements = domElements();
 
-    const defaultProducts = await window.pergamino.readAllProducts();
 
-    printProducts(defaultProducts.response , uiElements.defaultProducts);
+    printProducts( uiElements.defaultProducts);
 
     listeners(uiElements , defaultProducts.response);
 }

@@ -1,6 +1,17 @@
-function printProducts(arrayObj , div){
-    
-    if(!arrayObj || !arrayObj.length){ return }
+async function printProducts(div){
+
+    const res = await window.pergamino.readAllProducts();
+    div.innerHTML='';
+
+    if(!res.status){
+        return {status : false , message : res.message}
+    }
+
+    const arrayObj = res.response;
+    // si no recibe
+    if(!arrayObj || !arrayObj.length){ 
+        return {status : true , message : ""}
+    }
 
 
     const fragment = document.createDocumentFragment();
