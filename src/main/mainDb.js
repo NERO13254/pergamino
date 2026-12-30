@@ -173,6 +173,15 @@ const answers  = {
             badResponse(error , "Debido a un error inesperado no se pudo guardar el producto");
         }
     },
+    freeInsert : async(args)=>{
+        try {
+            await runAnswer(args);
+            return {status : true }
+        } catch (error) {
+            console.error(error);
+            return {status : false , message : "error"}
+        }
+    },
     createValve : async ({keys , values })=>{
         try {
             await runAnswer(`INSERT INTO valvesSaved (${keys.join(",")})VALUES(${values.join(",")})`);
@@ -264,7 +273,7 @@ const answers  = {
 		(ts.material) AS material,
 		(ts.material) AS material_view  
             
-        FROM typecilinders ts WHERE ts.code LIKE '%${args}%' LIMIT 1`);
+        FROM typecilinders ts WHERE ts.code LIKE '%${args}%' OR ts.code LIKE '%${args.slice(0,2)}%' LIMIT 1`);
         
     },
     readOnlyTypeCilinder: async(args)=>{

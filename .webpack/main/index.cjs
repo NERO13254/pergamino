@@ -31284,6 +31284,10 @@ electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("corroborateDomainWithPuppe
   return await (0,_main_back_puppetter_corroborateDomainWithPuppeter__WEBPACK_IMPORTED_MODULE_9__.corroborateDomainWithPuppeter)(args);
 });
 
+electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.handle("consoleAnswer" , async(e , args)=>{
+  return await _main_mainDb__WEBPACK_IMPORTED_MODULE_4__.answers.freeInsert(args);
+});
+
 // print Wafer
 electron__WEBPACK_IMPORTED_MODULE_0__.ipcMain.on("printWafer" , (e , args)=>{
   open_window('http://localhost:3001/print_wafer/index.html' , 'C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer\\print_wafer\\preload.cjs');
@@ -32281,6 +32285,15 @@ const answers  = {
             badResponse(error , "Debido a un error inesperado no se pudo guardar el producto");
         }
     },
+    freeInsert : async(args)=>{
+        try {
+            await runAnswer(args);
+            return {status : true }
+        } catch (error) {
+            console.error(error);
+            return {status : false , message : "error"}
+        }
+    },
     createValve : async ({keys , values })=>{
         try {
             await runAnswer(`INSERT INTO valvesSaved (${keys.join(",")})VALUES(${values.join(",")})`);
@@ -32372,7 +32385,7 @@ const answers  = {
 		(ts.material) AS material,
 		(ts.material) AS material_view  
             
-        FROM typecilinders ts WHERE ts.code LIKE '%${args}%' LIMIT 1`);
+        FROM typecilinders ts WHERE ts.code LIKE '%${args}%' OR ts.code LIKE '%${args.slice(0,2)}%' LIMIT 1`);
         
     },
     readOnlyTypeCilinder: async(args)=>{

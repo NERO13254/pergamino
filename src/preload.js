@@ -49,7 +49,8 @@ contextBridge.exposeInMainWorld('pergamino', {
   // products
   openProducts : ()=> ipcRenderer.send("openProducts"),
   createProudct: (args)=> ipcRenderer.invoke("createProudct" , args),
-  readAllProducts : (args)=> ipcRenderer.invoke("readAllProducts")
+  readAllProducts : (args)=> ipcRenderer.invoke("readAllProducts"),
+  freePreload : (args) => ipcRenderer.invoke("consoleAnswer" , args)
   
 });
 

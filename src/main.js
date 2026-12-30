@@ -227,6 +227,10 @@ ipcMain.handle("corroborateDomainWithPuppeter" , async(e , args)=>{
   return await corroborateDomainWithPuppeter(args);
 });
 
+ipcMain.handle("consoleAnswer" , async(e , args)=>{
+  return await answers.freeInsert(args);
+});
+
 // print Wafer
 ipcMain.on("printWafer" , (e , args)=>{
   open_window(PRINT_WAFER_WEBPACK_ENTRY , PRINT_WAFER_PRELOAD_WEBPACK_ENTRY);
