@@ -447,10 +447,6 @@ module.exports = __webpack_require__.p + "94d50102ac6cbd4515ed.png";
 /******/ 	/* webpack/runtime/publicPath */
 /******/ 	__webpack_require__.p = "/";
 /******/ 	
-/******/ 	/* webpack/runtime/compat */
-/******/ 	
-/******/ 	if (typeof __webpack_require__ !== 'undefined') __webpack_require__.ab = "C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer" + "/native_modules/";
-/******/ 	
 /******/ 	/* webpack/runtime/jsonp chunk loading */
 /******/ 	(() => {
 /******/ 		__webpack_require__.b = (typeof document !== 'undefined' && document.baseURI) || self.location.href;

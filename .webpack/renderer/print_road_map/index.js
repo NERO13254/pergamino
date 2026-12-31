@@ -202,10 +202,6 @@ eval("{async function printDataInDom(row) {\r\n    \r\n    if(!row) return;\r\n\
 /******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
 /******/ 	};
 /******/ 	
-/******/ 	/* webpack/runtime/compat */
-/******/ 	
-/******/ 	if (typeof __webpack_require__ !== 'undefined') __webpack_require__.ab = "C:\\Users\\retur\\OneDrive\\Escritorio\\pergamino\\.webpack\\renderer" + "/native_modules/";
-/******/ 	
 /******/ 	/* webpack/runtime/nonce */
 /******/ 	__webpack_require__.nc = undefined;
 /******/ 	

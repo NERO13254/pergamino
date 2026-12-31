@@ -14,7 +14,7 @@
 .containerAll{
     display: grid;
     height: 98vh;
-    grid-template-rows: 20% 8% 13% 11% 18% 6% 24%;
+    grid-template-rows: 27% 11% 17% 15% 25% 10%;
     border: 1px solid #ccc;
     box-sizing: border-box;
 }
@@ -793,7 +793,7 @@ input#scanQrDni::placeholder {
     width: 221px;
 }
 .firmContent{
-    display: grid;
+    display: none;
     overflow: hidden;
     grid-template-rows: 32% 49% 19%;
 }
@@ -819,5 +819,11 @@ input#scanQrDni::placeholder {
 @media print{
     #printButton, #printSheet{
         display: none !important;
+    }
+    .firmContent{
+        display: grid;
+    }
+    .containerAll {
+        grid-template-rows: 20% 8% 13% 11% 18% 6% 24%;
     }
 }
